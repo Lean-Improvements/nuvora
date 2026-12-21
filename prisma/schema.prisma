@@ -1,0 +1,333 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Gastos personales: tickets de compra y facturas de particulares (luz, móvil, seguros…).
+// Importes en céntimos (Int) para evitar errores de coma flotante. Tipos en puntos básicos: 2100 = 21 %.
+
+/// Un gasto: un ticket o una factura. El modelo se llama Invoice por historia.
+model Invoice {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Documento original
+  fileName    String
+  mimeType    String
+  storedPath  String?
+  contentHash String
+
+  // Datos leídos
+  docType       String    @default("TICKET") // TICKET | FACTURA
+  supplierName  String? // comercio
+  supplierTaxId String?
+  /// Clave del comercio: NIF si es válido, o nombre normalizado (ver merchantKey)
+  supplierKey   String?
+  invoiceNumber String?
+  issueDate     DateTime?
+  baseAmount    Int?
+  vatRate       Int? // null si hay varios tipos de IVA
+  vatAmount     Int?
+  totalAmount   Int? // pagado, IVA incluido
+  currency      String    @default("EUR")
+  paymentMethod String?
+  confidence    Float?
+  extractor     String
+
+  // Resultado de las comprobaciones
+  category           String
+  status             String    @default("OK") // NEEDS_REVIEW | OK | DUPLICATE
+  issues             String    @default("[]") // JSON: ValidationIssue[]
+  duplicateDismissed Boolean   @default(false) // el usuario indicó que no es duplicado
+  reviewedAt         DateTime? // el usuario revisó y confirmó los datos
+  duplicateOfId      String?
+  duplicateOf        Invoice?  @relation("Duplicates", fields: [duplicateOfId], references: [id], onDelete: SetNull)
+  duplicates         Invoice[] @relation("Duplicates")
+
+  // Comercio. Los datos de contacto leídos (JSON: PartyDetails) se guardan para darlo de alta después.
+  supplierDetails         String?
+  supplierId              String?
+  supplier                Company? @relation("InvoiceSupplier", fields: [supplierId], references: [id], onDelete: SetNull)
+  merchantPromptDismissed Boolean  @default(false) // «Ahora no» al aviso de comercio nuevo
+
+  // Gastos compartidos: quién pagó y cómo se reparte. Sin reparto, es un gasto solo tuyo.
+  paidById String?
+  paidBy   Person?        @relation("PaidBy", fields: [paidById], references: [id], onDelete: SetNull)
+  shares   ExpenseShare[]
+
+  // Con qué se pagó: tarjeta, cuenta, efectivo…
+  accountId String?
+  account   Account? @relation(fields: [accountId], references: [id], onDelete: SetNull)
+
+  lines      InvoiceLine[]
+  warranties Warranty[]
+  claims     Claim[]
+
+  @@index([supplierKey, invoiceNumber])
+  @@index([status])
+  @@index([supplierId])
+  @@index([issueDate])
+}
+
+/// Producto o concepto de un ticket o factura.
+model InvoiceLine {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  position    Int
+  code        String? // referencia del producto en el ticket
+  description String
+  quantity    Float
+  unit        String   @default("ud")
+  unitPrice   Int? // céntimos, IVA incluido
+  amount      Int // céntimos, IVA incluido
+  articleId   String?
+  article     Article? @relation(fields: [articleId], references: [id], onDelete: SetNull)
+
+  @@index([invoiceId])
+  @@index([articleId])
+}
+
+/// Comercio o empresa donde gastas (súper, gasolinera, compañía de luz…).
+model Company {
+  id              String   @id @default(cuid())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  /// NIF si es válido, o nombre normalizado: así se reconoce aunque el ticket no traiga NIF
+  key             String   @unique
+  name            String
+  taxId           String?
+  address         String?
+  postalCode      String?
+  city            String?
+  email           String?
+  phone           String?
+  iban            String? // normalizado, sin espacios
+  defaultCategory String? // se aplica a sus gastos
+  notes           String?
+  source          String   @default("manual") // manual | invoice
+
+  suppliedInvoices Invoice[] @relation("InvoiceSupplier")
+  articles         Article[]
+}
+
+/// Producto que compras, con su último precio.
+model Article {
+  id              String    @id @default(cuid())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  /// Clave única: comercio + referencia o nombre normalizado
+  matchKey        String    @unique
+  code            String?
+  name            String
+  unit            String    @default("ud")
+  unitPrice       Int? // último precio pagado, IVA incluido
+  category        String?
+  merchantKey     String?
+  supplierId      String?
+  supplier        Company?  @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  lastPurchasedAt DateTime?
+  notes           String?
+  source          String    @default("manual") // manual | invoice
+
+  lines InvoiceLine[]
+
+  @@index([supplierId])
+}
+
+/// Persona con la que compartes gastos. Una es «yo».
+model Person {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  color     String
+  isMe      Boolean  @default(false)
+
+  paid   Invoice[]      @relation("PaidBy")
+  shares ExpenseShare[]
+}
+
+/// Parte de un gasto que corresponde a una persona.
+model ExpenseShare {
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  personId  String
+  person    Person  @relation(fields: [personId], references: [id], onDelete: Cascade)
+  amount    Int // céntimos
+
+  @@unique([invoiceId, personId])
+  @@index([personId])
+}
+
+/// Límite de gasto mensual de una categoría.
+model Budget {
+  id           String   @id @default(cuid())
+  updatedAt    DateTime @updatedAt
+  category     String   @unique
+  monthlyLimit Int // céntimos
+}
+
+/// Resultado guardado del asesor de ahorro: se recalcula al añadir o cambiar gastos y con «Recalcular».
+model SavingsSnapshot {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  /// Por qué se calculó: upload | invoice | catalog | manual | seed | first
+  trigger       String
+  /// Texto para el usuario: «tras subir 2 tickets», «recalculado a mano»…
+  reason        String
+  yearly        Int // céntimos al año
+  once          Int // céntimos a reclamar
+  opportunities Int
+  /// JSON: SavingsReport completo
+  report        String
+
+  @@index([createdAt])
+}
+
+/// Tarjeta, cuenta o efectivo con que pagas. Junta en un sitio lo de varios bancos y lo que el banco no ve.
+model Account {
+  id        String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  name      String
+  kind      String    @default("TARJETA") // TARJETA | CREDITO | CUENTA | EFECTIVO
+  last4     String?
+  color     String
+  isDefault Boolean   @default(false) // la tarjeta que se asigna si el ticket dice «Tarjeta»
+  invoices  Invoice[]
+  incomes   Income[]
+}
+
+/// Plazo de devolución y garantía de algo que compraste.
+model Warranty {
+  id            String    @id @default(cuid())
+  createdAt     DateTime  @default(now())
+  invoiceId     String
+  invoice       Invoice   @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  lineId        String?
+  productName   String
+  kind          String // electrónica | electrodoméstico | ropa | hogar | deporte | otro
+  amount        Int
+  purchaseDate  DateTime
+  returnUntil   DateTime?
+  warrantyUntil DateTime?
+  status        String    @default("ACTIVE") // ACTIVE | RETURNED | DISMISSED
+  notes         String?
+
+  @@index([invoiceId])
+}
+
+/// Reclamación preparada por Nuvora: cobro de más, IVA, baja de una suscripción o garantía.
+model Claim {
+  id           String    @id @default(cuid())
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  kind         String // COBRO_DE_MAS | IVA | BAJA | COBRO_TRAS_BAJA | GARANTIA
+  status       String    @default("BORRADOR") // BORRADOR | ENVIADA | GANADA | PERDIDA
+  /// Evita preparar dos veces la misma: error-<gasto>, baja-<comercio>, garantia-<garantía>…
+  sourceKey    String    @unique
+  invoiceId    String?
+  invoice      Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  merchantName String
+  merchantKey  String?
+  amount       Int? // lo que reclamas
+  recovered    Int? // lo que te devolvieron
+  subject      String
+  body         String
+  sentAt       DateTime?
+  resolvedAt   DateTime?
+  notes        String?
+}
+
+/// Suscripción que diste de baja: cuenta como ahorro y avisa si te siguen cobrando.
+model SubscriptionCancel {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  merchantKey   String   @unique
+  merchantName  String
+  monthlyAmount Int
+  cancelledAt   DateTime
+}
+
+/// Meta de ahorro (un viaje, un colchón…), con sus aportaciones.
+model Goal {
+  id            String             @id @default(cuid())
+  createdAt     DateTime           @default(now())
+  name          String
+  target        Int
+  deadline      DateTime?
+  color         String
+  icon          String             @default("meta") // viaje | casa | coche | colchon | regalo | meta
+  contributions GoalContribution[]
+}
+
+model GoalContribution {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  goalId    String
+  goal      Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  amount    Int
+  date      DateTime
+  note      String?
+  source    String   @default("manual") // manual | ahorro (lo que Nuvora te ha ahorrado)
+
+  @@index([goalId])
+}
+
+/// Dinero que entra: nómina, pagas extra, alquileres, devoluciones, ventas…
+model Income {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  date      DateTime
+  /// Neto: lo que entra en la cuenta (céntimos).
+  amount    Int
+  /// Bruto de la nómina, si lo sabes (céntimos). Sirve para la renta.
+  gross     Int?
+  /// Retención de IRPF de la nómina (céntimos).
+  withheld  Int?
+  kind      String   // NOMINA | EXTRA | AUTONOMO | ALQUILER | DEVOLUCION | VENTA | OTRO
+  /// De quién: la empresa, el inquilino, Hacienda…
+  source    String
+  /// Se repite cada mes: Nuvora espera el siguiente.
+  recurring Boolean  @default(false)
+  notes     String?
+  accountId String?
+  account   Account? @relation(fields: [accountId], references: [id], onDelete: SetNull)
+
+  @@index([date])
+}
+
+/// Un amigo de Nuvora. No ves sus tickets ni él los tuyos: solo se cruzan precios.
+model Friend {
+  id         String        @id @default(cuid())
+  createdAt  DateTime      @default(now())
+  name       String
+  color      String
+  /// Su código de amigo (NUV-XXXX-XXXX).
+  code       String        @unique
+  status     String        @default("PENDIENTE") // PENDIENTE | AMIGO
+  acceptedAt DateTime?
+  /// Le compartes tus precios (puedes pausarlo).
+  shareMine  Boolean       @default(true)
+  prices     FriendPrice[]
+}
+
+/// Un precio que ha visto un amigo: producto, tienda, precio y fecha. Nada más de su ticket.
+model FriendPrice {
+  id           String   @id @default(cuid())
+  friendId     String
+  friend       Friend   @relation(fields: [friendId], references: [id], onDelete: Cascade)
+  name         String
+  unit         String
+  unitPrice    Int
+  merchantKey  String
+  merchantName String
+  seenAt       DateTime
+
+  @@index([friendId])
+}
