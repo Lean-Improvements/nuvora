@@ -3,6 +3,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Invoice } from "@prisma/client";
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { categorize } from "./domain/categorize";
 import { findDuplicate } from "./domain/duplicates";
 import { merchantKey } from "./domain/party";
@@ -71,7 +72,7 @@ export async function storeInvoice(file: InvoiceFile, data: ExtractedInvoice, ex
   const accountId = await defaultAccountFor(data.paymentMethod);
 
   const created = await prisma.invoice.create({
-    data: {
+    data: { userId: await currentUserId(), 
       fileName: file.name,
       mimeType: file.mimeType,
       contentHash,

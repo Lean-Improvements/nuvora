@@ -52,6 +52,9 @@ Ejecuta estos comandos uno a uno, dentro de la carpeta `nuvora`:
 # 1. Crea el fichero de configuración si no existe
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
+# 1 bis. Crea la clave que firma las sesiones (la añade a .env)
+node -e "console.log('AUTH_SECRET=' + require('crypto').randomBytes(32).toString('base64'))" | Add-Content .env
+
 # 2. Instala las dependencias
 npm install
 
@@ -69,6 +72,8 @@ Cuando veas el mensaje `Ready`, abre en el navegador:
 
 **<http://localhost:3000>**
 
+Verás la pantalla para entrar. Crea tu cuenta o usa la de demostración (ver [Tu cuenta]({{ '/cuenta/' | relative_url }})).
+
 {: .nota }
 Los pasos 1 a 4 solo hacen falta la primera vez. A partir de entonces basta con `npm run dev`.
 
@@ -78,10 +83,10 @@ En la ventana de PowerShell donde está arrancada, pulsa **Ctrl + C**.
 
 ## Los datos de ejemplo
 
-`npm run seed` carga una persona de ejemplo, **Alex**, con un año de tickets, facturas, nóminas, cuentas, presupuestos, garantías, reclamaciones, metas, personas con las que comparte gastos (Ana y Pablo) y amigos. Todo es ficticio.
+`npm run seed` carga los datos de la **cuenta de demostración** (`demo@nuvora.test`, contraseña `nuvora-demo`): una persona de ejemplo, **Alex**, con un año de tickets, facturas, nóminas, cuentas, presupuestos, garantías, reclamaciones, metas, personas con las que comparte gastos (Ana y Pablo) y amigos. Todo es ficticio.
 
 {: .aviso }
-`npm run seed` **borra todos los datos** y vuelve a cargar los de ejemplo. No lo ejecutes si ya has subido tickets propios que quieras conservar.
+`npm run seed` **borra los datos de la cuenta de demostración** y vuelve a cargar los de ejemplo. Las demás cuentas no se tocan.
 
 ## Tickets de prueba
 

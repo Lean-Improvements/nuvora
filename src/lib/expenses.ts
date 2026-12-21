@@ -1,4 +1,5 @@
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { articleMatchKey, articleNameFromLine } from "./domain/article";
 import type { SavingsInvoice, SavingsLine } from "./domain/savings";
 import type { RecurringCharge } from "./domain/subscriptions";
@@ -25,7 +26,7 @@ export const counts = (e: Pick<LoadedExpense, "status">) => e.status !== "DUPLIC
 
 /** La persona «yo» (se crea si no existe). */
 export async function me() {
-  return (await prisma.person.findFirst({ where: { isMe: true } })) ?? prisma.person.create({ data: { name: "Yo", color: "#0B8574", isMe: true } });
+  return (await prisma.person.findFirst({ where: { isMe: true } })) ?? prisma.person.create({ data: { userId: await currentUserId(),  name: "Yo", color: "#0B8574", isMe: true } });
 }
 
 /**

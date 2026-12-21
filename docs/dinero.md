@@ -1,6 +1,6 @@
 ---
 title: Dinero
-nav_order: 5
+nav_order: 6
 description: Gastos, ingresos, cuentas y comercios.
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Preguntas frecuentes
-nav_order: 10
+nav_order: 11
 description: Dudas habituales sobre Nuvora.
 ---
 

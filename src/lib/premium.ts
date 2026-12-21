@@ -4,7 +4,10 @@
  * Cargan los datos y llaman a la lógica pura de src/lib/domain.
  */
 import { rm } from "node:fs/promises";
-import { prisma } from "./db";
+import path from "node:path";
+import { prisma, rawPrisma } from "./db";
+import { DEMO_USER } from "./demoUser";
+import { currentUserId } from "./userContext";
 import { counts, loadExpenses, me, myAmount, pricePoints, recurringCharges } from "./expenses";
 import { sharedSummary, subscriptions } from "./household";
 import { latestSavings } from "./savings";
@@ -71,7 +74,7 @@ export async function saveAccount(input: { id?: string; name: string; kind: stri
   if (input.isDefault) await prisma.account.updateMany({ data: { isDefault: false } });
   if (input.id) return prisma.account.update({ where: { id: input.id }, data: { name, kind: input.kind, last4, isDefault: input.isDefault } });
   const n = await prisma.account.count();
-  return prisma.account.create({ data: { name, kind: input.kind, last4, isDefault: input.isDefault || n === 0, color: ACCOUNT_COLORS[n % ACCOUNT_COLORS.length] } });
+  return prisma.account.create({ data: { userId: await currentUserId(),  name, kind: input.kind, last4, isDefault: input.isDefault || n === 0, color: ACCOUNT_COLORS[n % ACCOUNT_COLORS.length] } });
 }
 
 export async function deleteAccount(id: string) {
@@ -139,12 +142,18 @@ async function merchantInfo(invoiceId: string | null, merchantKey?: string | nul
   return { inv, merchantName: s?.name ?? inv.supplierName ?? "Comercio", merchantTaxId: s?.taxId ?? inv.supplierTaxId, merchantAddress: address };
 }
 
-const holder = { holderName: HOLDER.name, holderAddress: HOLDER.address };
+/** Quién firma las reclamaciones: el usuario. La demo conserva su nombre y dirección de ejemplo. */
+async function holderData() {
+  const userId = await currentUserId();
+  if (userId === DEMO_USER.id) return { holderName: HOLDER.name, holderAddress: HOLDER.address };
+  const u = await rawPrisma.user.findUnique({ where: { id: userId }, select: { name: true } });
+  return { holderName: u?.name ?? "", holderAddress: "[Tu dirección]" };
+}
 
 async function upsertClaim(sourceKey: string, kind: ClaimKind, invoiceId: string | null, merchantName: string, merchantKey: string | null, draft: { subject: string; body: string; amount: number | null }) {
-  const existing = await prisma.claim.findUnique({ where: { sourceKey } });
+  const existing = await prisma.claim.findFirst({ where: { sourceKey } });
   if (existing) return existing;
-  return prisma.claim.create({ data: { sourceKey, kind, invoiceId, merchantName, merchantKey, amount: draft.amount, subject: draft.subject, body: draft.body } });
+  return prisma.claim.create({ data: { userId: await currentUserId(),  sourceKey, kind, invoiceId, merchantName, merchantKey, amount: draft.amount, subject: draft.subject, body: draft.body } });
 }
 
 /** Prepara la reclamación de un ticket cobrado de más o con el IVA mal. */
@@ -162,31 +171,31 @@ export async function claimFromInvoice(invoiceId: string, now = new Date()) {
     correct = inv.baseAmount + applyRate(inv.baseAmount, inv.vatRate);
   } else throw new Error("Este gasto no tiene un cobro de más que reclamar.");
   if ((inv.totalAmount ?? 0) - correct <= 2) throw new Error("Este gasto no tiene un cobro de más que reclamar.");
-  const draft = claimDraft({ kind, ...m, ...holder, today: now, documentNumber: inv.invoiceNumber, documentDate: inv.issueDate, charged: inv.totalAmount, correct, vatRate: inv.vatRate });
+  const draft = claimDraft({ kind, ...m, ...(await holderData()), today: now, documentNumber: inv.invoiceNumber, documentDate: inv.issueDate, charged: inv.totalAmount, correct, vatRate: inv.vatRate });
   return upsertClaim(`error-${invoiceId}`, kind, invoiceId, m.merchantName, inv.supplierKey, draft);
 }
 
 export async function claimFromWarranty(warrantyId: string, now = new Date()) {
   const w = await prisma.warranty.findUniqueOrThrow({ where: { id: warrantyId } });
   const m = await merchantInfo(w.invoiceId);
-  const draft = claimDraft({ kind: "GARANTIA", ...m, ...holder, today: now, documentNumber: m.inv.invoiceNumber, documentDate: w.purchaseDate, productName: w.productName });
+  const draft = claimDraft({ kind: "GARANTIA", ...m, ...(await holderData()), today: now, documentNumber: m.inv.invoiceNumber, documentDate: w.purchaseDate, productName: w.productName });
   return upsertClaim(`garantia-${w.id}`, "GARANTIA", w.invoiceId, m.merchantName, m.inv.supplierKey, draft);
 }
 
 /** Escrito para pedir la baja de una suscripción. */
 export async function claimCancel(merchantKey: string, now = new Date()) {
   const m = await merchantInfo(null, merchantKey);
-  const draft = claimDraft({ kind: "BAJA", ...m, ...holder, today: now });
+  const draft = claimDraft({ kind: "BAJA", ...m, ...(await holderData()), today: now });
   return upsertClaim(`baja-${merchantKey}`, "BAJA", m.inv.id, m.merchantName, merchantKey, draft);
 }
 
 /** Reclamación de lo cobrado después de darte de baja. */
 export async function claimAfterCancel(merchantKey: string, now = new Date()) {
-  const [m, cancel, list] = await Promise.all([merchantInfo(null, merchantKey), prisma.subscriptionCancel.findUnique({ where: { merchantKey } }), loadExpenses()]);
+  const [m, cancel, list] = await Promise.all([merchantInfo(null, merchantKey), prisma.subscriptionCancel.findFirst({ where: { merchantKey } }), loadExpenses()]);
   if (!cancel) throw new Error("No has marcado esta suscripción como dada de baja.");
   const after = recurringCharges(list).filter((c) => c.merchantKey === merchantKey && c.date > cancel.cancelledAt);
   if (after.length === 0) throw new Error("No hay cargos después de la baja.");
-  const draft = claimDraft({ kind: "COBRO_TRAS_BAJA", ...m, ...holder, today: now, cancelledAt: cancel.cancelledAt, chargesAfter: after.map((c) => ({ date: c.date, amount: c.amount })) });
+  const draft = claimDraft({ kind: "COBRO_TRAS_BAJA", ...m, ...(await holderData()), today: now, cancelledAt: cancel.cancelledAt, chargesAfter: after.map((c) => ({ date: c.date, amount: c.amount })) });
   return upsertClaim(`trasbaja-${merchantKey}`, "COBRO_TRAS_BAJA", after[after.length - 1].invoiceId, m.merchantName, merchantKey, draft);
 }
 
@@ -227,8 +236,8 @@ export async function cancelSubscription(merchantKey: string, date: Date) {
   if (!s) throw new Error("No encuentro esa suscripción.");
   const monthlyAmount = Math.round(s.yearlyCost / 12);
   await prisma.subscriptionCancel.upsert({
-    where: { merchantKey },
-    create: { merchantKey, merchantName: s.merchantName, monthlyAmount, cancelledAt: date },
+    where: { userId_merchantKey: { userId: await currentUserId(), merchantKey } },
+    create: { userId: await currentUserId(), merchantKey, merchantName: s.merchantName, monthlyAmount, cancelledAt: date },
     update: { cancelledAt: date, monthlyAmount },
   });
 }
@@ -275,7 +284,7 @@ const GOAL_COLORS = ["#0B8574", "#5B8DEF", "#D9A21B", "#E07A5F", "#8E6BD1"];
 
 export async function createGoal(input: { name: string; target: number; deadline: Date | null; icon: string }) {
   const n = await prisma.goal.count();
-  return prisma.goal.create({ data: { ...input, color: GOAL_COLORS[n % GOAL_COLORS.length] } });
+  return prisma.goal.create({ data: { userId: await currentUserId(),  ...input, color: GOAL_COLORS[n % GOAL_COLORS.length] } });
 }
 
 export async function deleteGoal(id: string) {
@@ -434,6 +443,8 @@ export async function exportAll() {
 }
 
 export async function deleteAllData(storageDir: string) {
+  // Solo tus ficheros: la carpeta de subidas es compartida por todas las cuentas.
+  const files = await prisma.invoice.findMany({ select: { storedPath: true } });
   await prisma.$transaction([
     prisma.goalContribution.deleteMany(),
     prisma.income.deleteMany(),
@@ -451,7 +462,11 @@ export async function deleteAllData(storageDir: string) {
     prisma.company.deleteMany(),
     prisma.budget.deleteMany(),
     prisma.account.deleteMany(),
-    prisma.person.deleteMany(),
+    prisma.person.deleteMany({ where: { isMe: false } }),
   ]);
-  await rm(storageDir, { recursive: true, force: true });
+  for (const f of files) {
+    if (!f.storedPath || !path.resolve(f.storedPath).startsWith(path.resolve(storageDir))) continue;
+    await rm(f.storedPath, { force: true });
+    await rm(`${f.storedPath}.preview.png`, { force: true });
+  }
 }

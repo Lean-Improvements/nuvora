@@ -1,6 +1,6 @@
 ---
 title: Papeles
-nav_order: 8
+nav_order: 9
 description: Garantías y devoluciones, renta y privacidad.
 ---
 

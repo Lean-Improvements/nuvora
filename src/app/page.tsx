@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import Link from "next/link";
 import { unknownMerchants } from "@/lib/companies";
 import { pendingArticles } from "@/lib/articles";
@@ -49,6 +50,7 @@ const TODO_ICONS: Record<TodoItem["icon"], (p: { className?: string }) => React.
 
 export default async function HomePage() {
   const now = new Date();
+  const firstName = ((await auth())?.user?.name ?? "").split(" ")[0] || "de nuevo";
   const [list, yo, budget, subs, shared, savings, ach, goalData, todos, newMerchants, newProducts, flow] = await Promise.all([
     loadExpenses(),
     me(),
@@ -96,7 +98,7 @@ export default async function HomePage() {
     <>
       <section className="hero fade-in" aria-label="Resumen del mes">
         <div>
-          <span className="eyebrow">Hola, Alex · {todayFmt.format(now)}</span>
+          <span className="eyebrow">Hola, {firstName} · {todayFmt.format(now)}</span>
           <h1>
             {flow.hasIncome ? (
               pay.left >= 0 ? (

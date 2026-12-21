@@ -5,6 +5,7 @@
  * se puede simular que acepta. Al aceptar, sus precios de ejemplo se generan a partir de lo que tú compras.
  */
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { loadExpenses, me, pricePoints } from "./expenses";
 import { demoFriendPrices, FRIEND_COLORS, friendCode, friendDeals, normalizeFriendCode, pricesIShare } from "./domain/friends";
 
@@ -48,9 +49,9 @@ export async function addFriend(name: string, rawCode: string) {
   const code = normalizeFriendCode(rawCode);
   if (!code) throw new Error("El código tiene este formato: NUV-XXXX-XXXX. Tu amigo lo ve en su Nuvora, en Amigos.");
   if (code === (await myFriendCode())) throw new Error("Ese es tu propio código.");
-  if (await prisma.friend.findUnique({ where: { code } })) throw new Error("Ya tienes a esa persona entre tus amigos.");
+  if (await prisma.friend.findFirst({ where: { code } })) throw new Error("Ya tienes a esa persona entre tus amigos.");
   const count = await prisma.friend.count();
-  return prisma.friend.create({ data: { name: n, code, color: FRIEND_COLORS[count % FRIEND_COLORS.length] } });
+  return prisma.friend.create({ data: { userId: await currentUserId(),  name: n, code, color: FRIEND_COLORS[count % FRIEND_COLORS.length] } });
 }
 
 /** Solo para la demo: simula que el amigo acepta y le carga precios de ejemplo. */

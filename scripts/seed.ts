@@ -17,8 +17,11 @@
  *   de la renta, una bici vendida de segunda mano y unas clases particulares en efectivo.
  */
 import { rm } from "node:fs/promises";
-import { prisma } from "../src/lib/db";
-import { processUpload, STORAGE_DIR } from "../src/lib/invoices";
+import { prisma, rawPrisma } from "../src/lib/db";
+import { DEMO_USER } from "../src/lib/demoUser";
+import { runAsUser } from "../src/lib/userContext";
+import { hashPassword } from "../src/lib/password";
+import { processUpload } from "../src/lib/invoices";
 import { createCompanyFromInvoice } from "../src/lib/companies";
 import { syncInvoiceArticles } from "../src/lib/articles";
 import { recalculateSavings } from "../src/lib/savings";
@@ -50,6 +53,14 @@ const BUDGETS: Record<string, number> = {
 };
 
 async function main() {
+  // Solo se borran y recargan los datos del usuario de demostración: las demás cuentas no se tocan.
+  const demo = { email: DEMO_USER.email, name: DEMO_USER.name, passwordHash: await hashPassword(DEMO_USER.password) };
+  await rawPrisma.user.upsert({ where: { id: DEMO_USER.id }, create: { id: DEMO_USER.id, ...demo }, update: demo });
+  for (const inv of await prisma.invoice.findMany({ select: { storedPath: true } })) {
+    if (!inv.storedPath) continue;
+    await rm(inv.storedPath, { force: true });
+    await rm(`${inv.storedPath}.preview.png`, { force: true });
+  }
   await prisma.goalContribution.deleteMany();
   await prisma.income.deleteMany();
   await prisma.friendPrice.deleteMany();
@@ -67,17 +78,16 @@ async function main() {
   await prisma.person.deleteMany();
   await prisma.budget.deleteMany();
   await prisma.account.deleteMany();
-  await rm(STORAGE_DIR, { recursive: true, force: true });
 
-  const yo = await prisma.person.create({ data: { name: "Yo", color: "#0B8574", isMe: true } });
-  const ana = await prisma.person.create({ data: { name: "Ana", color: "#E07A5F" } });
-  const pablo = await prisma.person.create({ data: { name: "Pablo", color: "#5B8DEF" } });
+  const yo = await prisma.person.create({ data: { userId: DEMO_USER.id,  name: "Yo", color: "#0B8574", isMe: true } });
+  const ana = await prisma.person.create({ data: { userId: DEMO_USER.id,  name: "Ana", color: "#E07A5F" } });
+  const pablo = await prisma.person.create({ data: { userId: DEMO_USER.id,  name: "Pablo", color: "#5B8DEF" } });
 
   // Cuentas antes de cargar gastos: cada ticket se asigna según cómo se pagó.
-  await prisma.account.create({ data: { name: "Tarjeta del día a día", kind: "TARJETA", last4: "4821", color: "#0B8574", isDefault: true } });
-  const nomina = await prisma.account.create({ data: { name: "Cuenta nómina", kind: "CUENTA", last4: "0937", color: "#5B8DEF" } });
-  const credit = await prisma.account.create({ data: { name: "Tarjeta de crédito", kind: "CREDITO", last4: "1177", color: "#8E6BD1" } });
-  const cash = await prisma.account.create({ data: { name: "Efectivo", kind: "EFECTIVO", color: "#D9A21B" } });
+  await prisma.account.create({ data: { userId: DEMO_USER.id,  name: "Tarjeta del día a día", kind: "TARJETA", last4: "4821", color: "#0B8574", isDefault: true } });
+  const nomina = await prisma.account.create({ data: { userId: DEMO_USER.id,  name: "Cuenta nómina", kind: "CUENTA", last4: "0937", color: "#5B8DEF" } });
+  const credit = await prisma.account.create({ data: { userId: DEMO_USER.id,  name: "Tarjeta de crédito", kind: "CREDITO", last4: "1177", color: "#8E6BD1" } });
+  const cash = await prisma.account.create({ data: { userId: DEMO_USER.id,  name: "Efectivo", kind: "EFECTIVO", color: "#D9A21B" } });
 
   // Un año de histórico, con sus repartos.
   const history = await loadPurchaseHistory();
@@ -127,19 +137,19 @@ async function main() {
 
   // LectorPlus: dado de baja el 20 de junio.
   const lector = await prisma.invoice.findFirstOrThrow({ where: { supplierName: "LectorPlus Digital S.L." } });
-  await prisma.subscriptionCancel.create({ data: { merchantKey: lector.supplierKey!, merchantName: "LectorPlus Digital S.L.", monthlyAmount: 899, cancelledAt: new Date("2026-06-20T00:00:00Z") } });
+  await prisma.subscriptionCancel.create({ data: { userId: DEMO_USER.id,  merchantKey: lector.supplierKey!, merchantName: "LectorPlus Digital S.L.", monthlyAmount: 899, cancelledAt: new Date("2026-06-20T00:00:00Z") } });
 
   // Ingresos: nómina el día 28 de cada mes, pagas extra en junio y diciembre y algún ingreso suelto.
   const EMPLOYER = "Talleres Moncayo S.L.";
   for (let i = 0; i < 13; i++) {
     const date = new Date(Date.UTC(2025, 10 + i, 28));
-    await prisma.income.create({ data: { date, amount: 165000, gross: 215000, withheld: 26900, kind: "NOMINA", source: EMPLOYER, recurring: true, accountId: nomina.id } });
+    await prisma.income.create({ data: { userId: DEMO_USER.id,  date, amount: 165000, gross: 215000, withheld: 26900, kind: "NOMINA", source: EMPLOYER, recurring: true, accountId: nomina.id } });
   }
   for (const date of ["2025-12-19", "2026-06-19"])
-    await prisma.income.create({ data: { date: new Date(`${date}T00:00:00Z`), amount: 165000, gross: 215000, withheld: 26900, kind: "EXTRA", source: EMPLOYER, accountId: nomina.id } });
-  await prisma.income.create({ data: { date: new Date("2026-07-08T00:00:00Z"), amount: 31240, kind: "DEVOLUCION", source: "Hacienda (renta 2025)", accountId: nomina.id } });
-  await prisma.income.create({ data: { date: new Date("2026-03-15T00:00:00Z"), amount: 12000, kind: "VENTA", source: "Bicicleta de montaña usada", accountId: nomina.id } });
-  await prisma.income.create({ data: { date: new Date("2026-10-24T00:00:00Z"), amount: 8000, kind: "OTRO", source: "Clases particulares", accountId: cash.id, notes: "En efectivo" } });
+    await prisma.income.create({ data: { userId: DEMO_USER.id,  date: new Date(`${date}T00:00:00Z`), amount: 165000, gross: 215000, withheld: 26900, kind: "EXTRA", source: EMPLOYER, accountId: nomina.id } });
+  await prisma.income.create({ data: { userId: DEMO_USER.id,  date: new Date("2026-07-08T00:00:00Z"), amount: 31240, kind: "DEVOLUCION", source: "Hacienda (renta 2025)", accountId: nomina.id } });
+  await prisma.income.create({ data: { userId: DEMO_USER.id,  date: new Date("2026-03-15T00:00:00Z"), amount: 12000, kind: "VENTA", source: "Bicicleta de montaña usada", accountId: nomina.id } });
+  await prisma.income.create({ data: { userId: DEMO_USER.id,  date: new Date("2026-10-24T00:00:00Z"), amount: 8000, kind: "OTRO", source: "Clases particulares", accountId: cash.id, notes: "En efectivo" } });
 
   // Amigos: solo se guardan precios sueltos (producto, tienda, precio y fecha), nunca tickets.
   const storeKey = new Map(pricePoints(await loadExpenses()).map((p) => [p.merchantName, p.merchantKey]));
@@ -183,7 +193,7 @@ async function main() {
   ];
   for (const f of friends)
     await prisma.friend.create({
-      data: {
+      data: { userId: DEMO_USER.id, 
         name: f.name,
         code: f.code,
         color: f.color,
@@ -194,9 +204,9 @@ async function main() {
     });
 
   // Metas.
-  const viaje = await prisma.goal.create({ data: { name: "Viaje a Lisboa", target: 90000, deadline: new Date("2027-06-30T00:00:00Z"), icon: "viaje", color: "#5B8DEF" } });
+  const viaje = await prisma.goal.create({ data: { userId: DEMO_USER.id,  name: "Viaje a Lisboa", target: 90000, deadline: new Date("2027-06-30T00:00:00Z"), icon: "viaje", color: "#5B8DEF" } });
   for (const m of ["06", "07", "08", "09", "10", "11", "12"]) await prisma.goalContribution.create({ data: { goalId: viaje.id, amount: 6000, date: new Date(`2026-${m}-01T00:00:00Z`), note: "Aportación mensual" } });
-  const colchon = await prisma.goal.create({ data: { name: "Colchón de emergencia", target: 300000, icon: "colchon", color: "#0B8574" } });
+  const colchon = await prisma.goal.create({ data: { userId: DEMO_USER.id,  name: "Colchón de emergencia", target: 300000, icon: "colchon", color: "#0B8574" } });
   await prisma.goalContribution.create({ data: { goalId: colchon.id, amount: 150000, date: new Date("2026-02-01T00:00:00Z"), note: "Lo que tenía ahorrado" } });
   for (const m of ["03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]) await prisma.goalContribution.create({ data: { goalId: colchon.id, amount: 10000, date: new Date(`2026-${m}-02T00:00:00Z`), note: "Aportación mensual" } });
 
@@ -207,7 +217,7 @@ async function main() {
   );
 }
 
-main()
+runAsUser(DEMO_USER.id, main)
   .catch((e) => {
     console.error(e);
     process.exit(1);

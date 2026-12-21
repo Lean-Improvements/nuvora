@@ -23,7 +23,13 @@ npm run seed             # carga un año de gastos de ejemplo
 npm run dev              # http://localhost:3000
 ```
 
-Copia `.env.example` a `.env` si no existe.
+Copia `.env.example` a `.env` si no existe y añade la clave que firma las sesiones:
+
+```powershell
+node -e "console.log('AUTH_SECRET=' + require('crypto').randomBytes(32).toString('base64'))" | Add-Content .env
+```
+
+Abre la app y crea tu cuenta, o entra con la de demostración: `demo@nuvora.test` / `nuvora-demo` (es pública: no la uses para nada real).
 
 ## Scripts
 
@@ -33,10 +39,33 @@ Copia `.env.example` a `.env` si no existe.
 | `npm test` | Tests de la lógica (Vitest) |
 | `npm run typecheck` | Comprobación de tipos |
 | `npm run lint` | ESLint |
-| `npm run seed` | Borra todo y carga los datos de ejemplo. Carga un año de gastos e ingresos, personas, repartos, presupuestos, cuentas, garantías, reclamaciones, metas y amigos |
+| `npm run seed` | Borra los datos de la cuenta de demostración y vuelve a cargar los de ejemplo; las demás cuentas no se tocan. Carga un año de gastos e ingresos, personas, repartos, presupuestos, cuentas, garantías, reclamaciones, metas y amigos |
 | `npm run seed:historico` | Vuelve a cargar solo el histórico de gastos, sin borrar lo demás |
 | `npm run samples` | Genera tickets y facturas para probar a mano en `demo-facturas/`, `samples/` y `pruebas-manuales/`. Cada carpeta lleva su `LEEME.md`. No los sube a la app |
 | `npm run db:migrate` | Aplica cambios del esquema de Prisma |
+
+## Cuentas de usuario
+
+Cada persona tiene su cuenta y **solo ve sus datos**. Se entra con correo y contraseña o con Google.
+
+- **Registro** (`/registro`): nombre, correo y contraseña de al menos 8 caracteres. La contraseña se guarda con scrypt (`src/lib/password.ts`), nunca en claro.
+- **Entrar** (`/entrar`): sin sesión, cualquier página lleva aquí y, al entrar, vuelve a la que pediste. El middleware (`src/middleware.ts`) lo comprueba.
+- **Google**: aparece el botón solo si `.env` tiene `AUTH_GOOGLE_ID` y `AUTH_GOOGLE_SECRET`. Solo admite correos que Google ha verificado. Si ya tenías cuenta con ese correo, se vincula a ella.
+- **Salir**: en el menú del avatar.
+
+Cómo se consigue que nadie vea datos ajenos (`src/lib/db.ts`):
+- `prisma` añade el usuario de la sesión a **cada** consulta y a cada alta. Una pantalla no puede leer ni tocar datos de otro aunque olvide filtrar.
+- Los modelos hijos (líneas, repartos, garantías, aportaciones y precios de amigos) se filtran por el dueño de su padre, y no se pueden colgar de algo ajeno.
+- `rawPrisma` no filtra: solo lo usan el registro, la entrada y los scripts.
+- Los scripts fijan el usuario con `runAsUser` (`src/lib/userContext.ts`).
+
+La sesión es un JWT firmado con `AUTH_SECRET` (Auth.js, `src/auth.ts` y `src/auth.config.ts`).
+
+### Entrar con Google
+
+1. En [Google Cloud Console](https://console.cloud.google.com/apis/credentials), crea un **ID de cliente de OAuth** de tipo «Aplicación web».
+2. Añade el URI de redirección `http://localhost:3000/api/auth/callback/google` (y el de tu dominio, si la publicas).
+3. Copia el ID y el secreto en `.env` como `AUTH_GOOGLE_ID` y `AUTH_GOOGLE_SECRET` y reinicia `npm run dev`.
 
 ## Cómo está organizada
 
@@ -231,6 +260,8 @@ src/
     presupuesto/ suscripciones/ metas/ compartidos/
     ahorro/ reclamaciones/ amigos/ precios/ productos/
     garantias/ renta/ ajustes/ subir/
+    entrar/ registro/           Entrar y crear cuenta
+    auth-actions.ts             Registro, entrada, Google y salir
     actions.ts                  Acciones de gastos (guardar, revisar, compartir, borrar…)
     catalog-actions.ts          Comercios, productos, presupuestos y personas
     premium-actions.ts          Cuentas, ingresos, amigos, garantías, reclamaciones, bajas, metas y borrar datos
@@ -253,7 +284,7 @@ src/
     income.ts                   Ingresos y balance: lo que te queda, tasa de ahorro, próximos cobros
     friends.ts                  Amigos: invitar, aceptar (demo) y los precios que se cruzan
     expenses.ts / household.ts  Datos para presupuesto, suscripciones, precios y compartidos
-prisma/schema.prisma            Invoice, InvoiceLine, Company, Article, Person, ExpenseShare,
+prisma/schema.prisma            User (y su userId en cada dato), Invoice, InvoiceLine, Company, Article, Person, ExpenseShare,
                                 Budget, Account, Warranty, Claim, SubscriptionCancel, Goal, Income,
                                 Friend, FriendPrice
 scripts/                        seed, histórico y generadores de tickets y facturas (PDF e imagen)
@@ -289,7 +320,8 @@ Para conectar un OCR real, implementa `InvoiceExtractor` (`src/lib/domain/types.
 - Lector real (Claude API, Azure Document Intelligence o Tesseract)
 - Importar movimientos del banco para cuadrarlos con los tickets (y los ingresos)
 - Leer la nómina en PDF para apuntar el bruto y la retención solos
-- Usuarios: cada persona de un gasto compartido con su propia cuenta
+- Compartidos entre cuentas: que cada persona de un gasto compartido lo vea en su propia cuenta
+- Recuperar la contraseña por correo y cambiarla desde la app
 - Servidor para los amigos: invitaciones reales y precios que se sincronizan entre apps
 - Enviar las reclamaciones por correo desde la app (hoy se copian)
 

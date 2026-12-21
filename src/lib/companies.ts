@@ -1,5 +1,6 @@
 import type { Company, Invoice } from "@prisma/client";
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { fillEmpty, merchantKey, parseDetails, validateCompany, type CompanyField, type CompanyInput } from "./domain/party";
 
 /** Comercios: dónde gastas. Se reconocen por su clave (NIF o nombre normalizado). */
@@ -13,7 +14,7 @@ export class CompanyValidationError extends Error {
 }
 
 export async function findCompanyByKey(key: string | null | undefined): Promise<Company | null> {
-  return key ? prisma.company.findUnique({ where: { key } }) : null;
+  return key ? prisma.company.findFirst({ where: { key } }) : null;
 }
 
 /** Ficha de comercio rellena con lo que se leyó del ticket o factura. */
@@ -45,7 +46,7 @@ export async function upsertCompany(input: CompanyInput, source: CompanySource):
   const { data, errors } = validateCompany(input);
   if (Object.keys(errors).length) throw new CompanyValidationError(errors);
 
-  const existing = await prisma.company.findUnique({ where: { key: data.key } });
+  const existing = await prisma.company.findFirst({ where: { key: data.key } });
   if (existing) {
     const { taxId, address, postalCode, city, email, phone, iban, defaultCategory, notes } = data;
     const changes: Record<string, unknown> = fillEmpty(existing, { taxId, address, postalCode, city, email, phone, iban, defaultCategory, notes });
@@ -54,7 +55,7 @@ export async function upsertCompany(input: CompanyInput, source: CompanySource):
     return { company, created: false, filled: Object.keys(changes) };
   }
 
-  const company = await prisma.company.create({ data: { ...data, source } });
+  const company = await prisma.company.create({ data: { userId: await currentUserId(),  ...data, source } });
   await linkToCompany(company);
   return { company, created: true, filled: [] };
 }
@@ -67,7 +68,7 @@ export async function createCompanyFromInvoice(invoiceId: string): Promise<Upser
 export async function updateCompany(id: string, input: CompanyInput): Promise<Company> {
   const { data, errors } = validateCompany(input);
   if (Object.keys(errors).length) throw new CompanyValidationError(errors);
-  const clash = await prisma.company.findUnique({ where: { key: data.key } });
+  const clash = await prisma.company.findFirst({ where: { key: data.key } });
   if (clash && clash.id !== id) throw new CompanyValidationError({ name: `Ya existe ese comercio: ${clash.name}.` });
   const company = await prisma.company.update({ where: { id }, data });
   await linkToCompany(company);

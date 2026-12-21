@@ -1,6 +1,6 @@
 ---
 title: Buscar y preguntar
-nav_order: 9
+nav_order: 10
 description: Encontrar páginas, comercios y productos, y preguntar a Nuvora en lenguaje natural.
 ---
 

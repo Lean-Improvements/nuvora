@@ -7,12 +7,42 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+/// Una persona con cuenta en Nuvora. Todos sus datos cuelgan de ella y nadie más los ve.
+model User {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  /// En minúsculas.
+  email        String   @unique
+  name         String
+  /// scrypt: sal y hash en hexadecimal (ver src/lib/password.ts). Vacío si solo entra con Google.
+  passwordHash String?
+  /// Identificador de su cuenta de Google, si la ha vinculado.
+  googleId     String?  @unique
+  image        String?
+
+  invoices  Invoice[]
+  companies Company[]
+  articles  Article[]
+  people    Person[]
+  budgets   Budget[]
+  snapshots SavingsSnapshot[]
+  accounts  Account[]
+  claims    Claim[]
+  cancels   SubscriptionCancel[]
+  goals     Goal[]
+  incomes   Income[]
+  friends   Friend[]
+}
+
 // Gastos personales: tickets de compra y facturas de particulares (luz, móvil, seguros…).
 // Importes en céntimos (Int) para evitar errores de coma flotante. Tipos en puntos básicos: 2100 = 21 %.
 
 /// Un gasto: un ticket o una factura. El modelo se llama Invoice por historia.
 model Invoice {
   id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -72,6 +102,7 @@ model Invoice {
   @@index([status])
   @@index([supplierId])
   @@index([issueDate])
+  @@index([userId])
 }
 
 /// Producto o concepto de un ticket o factura.
@@ -96,10 +127,12 @@ model InvoiceLine {
 /// Comercio o empresa donde gastas (súper, gasolinera, compañía de luz…).
 model Company {
   id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   /// NIF si es válido, o nombre normalizado: así se reconoce aunque el ticket no traiga NIF
-  key             String   @unique
+  key             String
   name            String
   taxId           String?
   address         String?
@@ -114,15 +147,19 @@ model Company {
 
   suppliedInvoices Invoice[] @relation("InvoiceSupplier")
   articles         Article[]
+
+  @@unique([userId, key])
 }
 
 /// Producto que compras, con su último precio.
 model Article {
   id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   /// Clave única: comercio + referencia o nombre normalizado
-  matchKey        String    @unique
+  matchKey        String
   code            String?
   name            String
   unit            String    @default("ud")
@@ -137,12 +174,15 @@ model Article {
 
   lines InvoiceLine[]
 
+  @@unique([userId, matchKey])
   @@index([supplierId])
 }
 
 /// Persona con la que compartes gastos. Una es «yo».
 model Person {
   id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   name      String
   color     String
@@ -150,6 +190,8 @@ model Person {
 
   paid   Invoice[]      @relation("PaidBy")
   shares ExpenseShare[]
+
+  @@index([userId])
 }
 
 /// Parte de un gasto que corresponde a una persona.
@@ -168,14 +210,20 @@ model ExpenseShare {
 /// Límite de gasto mensual de una categoría.
 model Budget {
   id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   updatedAt    DateTime @updatedAt
-  category     String   @unique
+  category     String
   monthlyLimit Int // céntimos
+
+  @@unique([userId, category])
 }
 
 /// Resultado guardado del asesor de ahorro: se recalcula al añadir o cambiar gastos y con «Recalcular».
 model SavingsSnapshot {
   id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt     DateTime @default(now())
   /// Por qué se calculó: upload | invoice | catalog | manual | seed | first
   trigger       String
@@ -188,11 +236,14 @@ model SavingsSnapshot {
   report        String
 
   @@index([createdAt])
+  @@index([userId])
 }
 
 /// Tarjeta, cuenta o efectivo con que pagas. Junta en un sitio lo de varios bancos y lo que el banco no ve.
 model Account {
   id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime  @default(now())
   name      String
   kind      String    @default("TARJETA") // TARJETA | CREDITO | CUENTA | EFECTIVO
@@ -201,6 +252,8 @@ model Account {
   isDefault Boolean   @default(false) // la tarjeta que se asigna si el ticket dice «Tarjeta»
   invoices  Invoice[]
   incomes   Income[]
+
+  @@index([userId])
 }
 
 /// Plazo de devolución y garantía de algo que compraste.
@@ -225,12 +278,14 @@ model Warranty {
 /// Reclamación preparada por Nuvora: cobro de más, IVA, baja de una suscripción o garantía.
 model Claim {
   id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   kind         String // COBRO_DE_MAS | IVA | BAJA | COBRO_TRAS_BAJA | GARANTIA
   status       String    @default("BORRADOR") // BORRADOR | ENVIADA | GANADA | PERDIDA
   /// Evita preparar dos veces la misma: error-<gasto>, baja-<comercio>, garantia-<garantía>…
-  sourceKey    String    @unique
+  sourceKey    String
   invoiceId    String?
   invoice      Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
   merchantName String
@@ -242,21 +297,29 @@ model Claim {
   sentAt       DateTime?
   resolvedAt   DateTime?
   notes        String?
+
+  @@unique([userId, sourceKey])
 }
 
 /// Suscripción que diste de baja: cuenta como ahorro y avisa si te siguen cobrando.
 model SubscriptionCancel {
   id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt     DateTime @default(now())
-  merchantKey   String   @unique
+  merchantKey   String
   merchantName  String
   monthlyAmount Int
   cancelledAt   DateTime
+
+  @@unique([userId, merchantKey])
 }
 
 /// Meta de ahorro (un viaje, un colchón…), con sus aportaciones.
 model Goal {
   id            String             @id @default(cuid())
+  userId        String
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt     DateTime           @default(now())
   name          String
   target        Int
@@ -264,6 +327,8 @@ model Goal {
   color         String
   icon          String             @default("meta") // viaje | casa | coche | colchon | regalo | meta
   contributions GoalContribution[]
+
+  @@index([userId])
 }
 
 model GoalContribution {
@@ -282,6 +347,8 @@ model GoalContribution {
 /// Dinero que entra: nómina, pagas extra, alquileres, devoluciones, ventas…
 model Income {
   id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   date      DateTime
   /// Neto: lo que entra en la cuenta (céntimos).
@@ -290,7 +357,7 @@ model Income {
   gross     Int?
   /// Retención de IRPF de la nómina (céntimos).
   withheld  Int?
-  kind      String   // NOMINA | EXTRA | AUTONOMO | ALQUILER | DEVOLUCION | VENTA | OTRO
+  kind      String // NOMINA | EXTRA | AUTONOMO | ALQUILER | DEVOLUCION | VENTA | OTRO
   /// De quién: la empresa, el inquilino, Hacienda…
   source    String
   /// Se repite cada mes: Nuvora espera el siguiente.
@@ -300,21 +367,26 @@ model Income {
   account   Account? @relation(fields: [accountId], references: [id], onDelete: SetNull)
 
   @@index([date])
+  @@index([userId])
 }
 
 /// Un amigo de Nuvora. No ves sus tickets ni él los tuyos: solo se cruzan precios.
 model Friend {
   id         String        @id @default(cuid())
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt  DateTime      @default(now())
   name       String
   color      String
   /// Su código de amigo (NUV-XXXX-XXXX).
-  code       String        @unique
+  code       String
   status     String        @default("PENDIENTE") // PENDIENTE | AMIGO
   acceptedAt DateTime?
   /// Le compartes tus precios (puedes pausarlo).
   shareMine  Boolean       @default(true)
   prices     FriendPrice[]
+
+  @@unique([userId, code])
 }
 
 /// Un precio que ha visto un amigo: producto, tienda, precio y fecha. Nada más de su ticket.

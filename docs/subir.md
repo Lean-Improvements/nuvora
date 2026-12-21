@@ -1,6 +1,6 @@
 ---
 title: Subir tickets y facturas
-nav_order: 3
+nav_order: 4
 description: Cómo subir tickets y facturas y qué hace Nuvora con ellos.
 ---
 
