@@ -292,3 +292,28 @@ Para conectar un OCR real, implementa `InvoiceExtractor` (`src/lib/domain/types.
 - Usuarios: cada persona de un gasto compartido con su propia cuenta
 - Servidor para los amigos: invitaciones reales y precios que se sincronizan entre apps
 - Enviar las reclamaciones por correo desde la app (hoy se copian)
+
+## Documentación
+
+- [Manual de usuario](docs/index.md), publicado con GitHub Pages.
+- Este README describe qué hace cada parte y cómo está organizado el código.
+
+## Contribuir
+
+Las propuestas son bienvenidas. Antes de abrir un *pull request*:
+
+```powershell
+npm test
+npm run typecheck
+npm run lint
+```
+
+Mantén los datos de ejemplo ficticios: ningún comercio, persona o empresa real.
+
+## Licencia
+
+Nuvora es software libre: puedes redistribuirlo y modificarlo bajo los términos de la **GNU Affero General Public License v3.0** publicada por la Free Software Foundation. Si lo ofreces como servicio en red, debes poner el código fuente, con tus cambios, a disposición de sus usuarios.
+
+Se distribuye sin ninguna garantía. Consulta el texto completo en [LICENSE](LICENSE).
+
+Copyright (C) 2026 Lean Improvements
