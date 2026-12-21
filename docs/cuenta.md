@@ -19,28 +19,39 @@ Cada persona tiene su propia Nuvora. Tus tickets, ingresos, metas y amigos solo 
 2. Pulsa **Crea una**.
 3. Escribe tu **nombre**, tu **correo** y una **contraseña** de al menos 8 caracteres.
 4. Pulsa **Crear cuenta**.
+5. Te llega un correo con el asunto **Confirma tu correo para activar tu cuenta de Nuvora**. Pulsa **Confirmar mi correo**.
+6. Verás **Correo confirmado**. Pulsa **Entrar** y escribe tu correo y tu contraseña.
 
-Entras directamente en tu Nuvora, vacía. Empieza por [subir tu primer ticket]({{ '/subir/' | relative_url }}).
+Tu Nuvora empieza vacía. Empieza por [subir tu primer ticket]({{ '/subir/' | relative_url }}).
+
+### Si no te llega el correo
+
+- Mira en la carpeta de spam.
+- En la pantalla **Revisa tu correo**, pulsa **Reenviar el enlace**. También aparece si intentas entrar sin haber confirmado.
+- El enlace caduca en 24 horas y solo sirve una vez. Si ha caducado, pide otro.
+
+{: .nota }
+Si Nuvora está instalada sin servidor de correo (lo normal al probarla en tu ordenador), los correos no se envían: se guardan en la carpeta `storage/correos` y el enlace aparece en la ventana donde ejecutaste `npm run dev`.
 
 {: .consejo }
 Tu nombre aparece en el saludo de Inicio y firma las cartas de [reclamación]({{ '/ahorrar/' | relative_url }}).
 
 ## Entrar
 
-Escribe tu correo y tu contraseña y pulsa **Entrar**. Si habías abierto una página concreta, Nuvora te lleva a ella después de entrar.
+Escribe tu correo y tu contraseña y pulsa **Entrar**. Siempre entras en **Inicio**.
 
 Si el correo o la contraseña no son correctos, Nuvora te lo dice sin aclarar cuál de los dos falla.
 
 ## Entrar con Google
 
-Si tu Nuvora tiene Google configurado, verás el botón **Continuar con Google** (o **Registrarte con Google**).
+Pulsa **Continuar con Google** (o **Registrarte con Google**). Con Google no hace falta confirmar el correo: Google ya lo ha hecho.
 
 - La primera vez se crea tu cuenta con el nombre y el correo de Google.
 - Si ya tenías cuenta con ese mismo correo, Google se vincula a ella: puedes entrar de las dos formas.
 - Solo se aceptan correos que Google ha verificado.
 
 {: .nota }
-Quien instala Nuvora decide si se puede entrar con Google. El README del repositorio explica cómo configurarlo.
+Si el botón aparece desactivado, Google aún no está configurado en esa instalación. El README del repositorio explica cómo hacerlo.
 
 ## La cuenta de demostración
 

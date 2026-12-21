@@ -54,7 +54,7 @@ const BUDGETS: Record<string, number> = {
 
 async function main() {
   // Solo se borran y recargan los datos del usuario de demostración: las demás cuentas no se tocan.
-  const demo = { email: DEMO_USER.email, name: DEMO_USER.name, passwordHash: await hashPassword(DEMO_USER.password) };
+  const demo = { email: DEMO_USER.email, name: DEMO_USER.name, passwordHash: await hashPassword(DEMO_USER.password), emailVerified: new Date() };
   await rawPrisma.user.upsert({ where: { id: DEMO_USER.id }, create: { id: DEMO_USER.id, ...demo }, update: demo });
   for (const inv of await prisma.invoice.findMany({ select: { storedPath: true } })) {
     if (!inv.storedPath) continue;

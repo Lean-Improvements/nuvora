@@ -13,6 +13,10 @@ class BadCredentials extends CredentialsSignin {
   code = "credenciales";
 }
 
+class EmailNotVerified extends CredentialsSignin {
+  code = "sin-verificar";
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   providers: [
@@ -24,6 +28,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const password = String(raw?.password ?? "");
         const user = email ? await rawPrisma.user.findUnique({ where: { email } }) : null;
         if (!user || !(await verifyPassword(password, user.passwordHash))) throw new BadCredentials();
+        if (!user.emailVerified) throw new EmailNotVerified();
         return { id: user.id, name: user.name, email: user.email };
       },
     }),

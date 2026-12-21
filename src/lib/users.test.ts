@@ -65,3 +65,14 @@ describe("registro", () => {
     expect(validateRegistration({ name: "Ana", email: "ana@ejemplo.es", password: "suficiente" })).toEqual({});
   });
 });
+
+describe("correo de verificación", () => {
+  it("lleva el enlace y escapa el nombre", async () => {
+    const { verificationMail } = await import("./mail");
+    const m = verificationMail("ana@ejemplo.es", "Ana <b>López</b>", "http://localhost:3000/verificar?token=abc");
+    expect(m.subject).toContain("Confirma tu correo");
+    expect(m.text).toContain("http://localhost:3000/verificar?token=abc");
+    expect(m.html).toContain('href="http://localhost:3000/verificar?token=abc"');
+    expect(m.html).not.toContain("<b>López</b>");
+  });
+});

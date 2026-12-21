@@ -9,30 +9,47 @@ datasource db {
 
 /// Una persona con cuenta en Nuvora. Todos sus datos cuelgan de ella y nadie más los ve.
 model User {
-  id           String   @id @default(cuid())
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            String    @id @default(cuid())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
   /// En minúsculas.
-  email        String   @unique
-  name         String
+  email         String    @unique
+  name          String
   /// scrypt: sal y hash en hexadecimal (ver src/lib/password.ts). Vacío si solo entra con Google.
-  passwordHash String?
+  passwordHash  String?
   /// Identificador de su cuenta de Google, si la ha vinculado.
-  googleId     String?  @unique
-  image        String?
+  googleId      String?   @unique
+  /// Cuándo confirmó su correo. Sin confirmar no puede entrar con contraseña.
+  emailVerified DateTime?
+  image         String?
 
-  invoices  Invoice[]
-  companies Company[]
-  articles  Article[]
-  people    Person[]
-  budgets   Budget[]
-  snapshots SavingsSnapshot[]
-  accounts  Account[]
-  claims    Claim[]
-  cancels   SubscriptionCancel[]
-  goals     Goal[]
-  incomes   Income[]
-  friends   Friend[]
+  invoices    Invoice[]
+  companies   Company[]
+  articles    Article[]
+  people      Person[]
+  budgets     Budget[]
+  snapshots   SavingsSnapshot[]
+  accounts    Account[]
+  claims      Claim[]
+  cancels     SubscriptionCancel[]
+  goals       Goal[]
+  incomes     Income[]
+  friends     Friend[]
+  emailTokens EmailToken[]
+}
+
+/// Enlace de un solo uso enviado por correo (verificar la cuenta). Se guarda el hash, nunca el enlace.
+model EmailToken {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 del token en hexadecimal.
+  tokenHash String   @unique
+  purpose   String   @default("VERIFICAR") // VERIFICAR
+  expires   DateTime
+
+  @@index([userId])
 }
 
 // Gastos personales: tickets de compra y facturas de particulares (luz, móvil, seguros…).

@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { googleAction, loginAction, registerAction, type AuthFormState } from "@/app/auth-actions";
+import { googleAction, loginAction, registerAction, resendVerificationAction, type AuthFormState } from "@/app/auth-actions";
 
 const initial: AuthFormState = {};
 
-function GoogleLogo() {
+export function GoogleLogo() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z" />
@@ -17,10 +17,9 @@ function GoogleLogo() {
   );
 }
 
-export function GoogleButton({ next, label }: { next?: string; label: string }) {
+export function GoogleButton({ label }: { label: string }) {
   return (
     <form action={googleAction}>
-      <input type="hidden" name="next" value={next ?? "/"} />
       <button className="btn ghost lg auth-google">
         <GoogleLogo /> {label}
       </button>
@@ -28,11 +27,10 @@ export function GoogleButton({ next, label }: { next?: string; label: string }) 
   );
 }
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm() {
   const [state, action, pending] = useActionState(loginAction, initial);
   return (
     <form action={action} className="auth-form">
-      <input type="hidden" name="next" value={next ?? "/"} />
       <div className="field">
         <label htmlFor="email">Correo</label>
         <input id="email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email ?? ""} />
@@ -46,6 +44,7 @@ export function LoginForm({ next }: { next?: string }) {
           {state.message}
         </p>
       )}
+      {state.unverified && state.values?.email && <ResendLink email={state.values.email} />}
       <button className="btn lg" disabled={pending}>
         {pending ? "Entrando…" : "Entrar"}
       </button>
@@ -83,5 +82,34 @@ export function RegisterForm() {
         ¿Ya tienes cuenta? <Link href="/entrar">Entra</Link>
       </p>
     </form>
+  );
+}
+
+/** «Reenviar el enlace»: no dice si el correo existe; siempre responde lo mismo. */
+export function ResendForm({ email }: { email?: string }) {
+  const [state, action, pending] = useActionState(resendVerificationAction, initial);
+  return (
+    <form action={action} className="auth-form">
+      <div className="field">
+        <label htmlFor="resend-email">Correo</label>
+        <input id="resend-email" name="email" type="email" autoComplete="email" required defaultValue={state.values?.email ?? email ?? ""} />
+      </div>
+      {state.message && (
+        <p className="msg ok" role="status">
+          {state.message}
+        </p>
+      )}
+      <button className="btn ghost lg" disabled={pending}>
+        {pending ? "Enviando…" : "Reenviar el enlace"}
+      </button>
+    </form>
+  );
+}
+
+function ResendLink({ email }: { email: string }) {
+  return (
+    <p className="auth-alt">
+      ¿No te ha llegado? <Link href={`/verifica?correo=${encodeURIComponent(email)}`}>Reenviar el enlace</Link>
+    </p>
   );
 }

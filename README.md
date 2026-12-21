@@ -49,8 +49,9 @@ Abre la app y crea tu cuenta, o entra con la de demostración: `demo@nuvora.test
 Cada persona tiene su cuenta y **solo ve sus datos**. Se entra con correo y contraseña o con Google.
 
 - **Registro** (`/registro`): nombre, correo y contraseña de al menos 8 caracteres. La contraseña se guarda con scrypt (`src/lib/password.ts`), nunca en claro.
-- **Entrar** (`/entrar`): sin sesión, cualquier página lleva aquí y, al entrar, vuelve a la que pediste. El middleware (`src/middleware.ts`) lo comprueba.
-- **Google**: aparece el botón solo si `.env` tiene `AUTH_GOOGLE_ID` y `AUTH_GOOGLE_SECRET`. Solo admite correos que Google ha verificado. Si ya tenías cuenta con ese correo, se vincula a ella.
+- **Verificación del correo**: al registrarte llega un enlace que caduca en 24 horas y sirve una vez (`/verificar`). Hasta abrirlo no se puede entrar con contraseña; en `/verifica` se pide otro. Se guarda solo el hash del enlace.
+- **Entrar** (`/entrar`): sin sesión, cualquier página lleva aquí. Al entrar, siempre vas a Inicio. El middleware (`src/middleware.ts`) lo comprueba.
+- **Google**: el botón funciona cuando `.env` tiene `AUTH_GOOGLE_ID` y `AUTH_GOOGLE_SECRET`; sin ellos, en desarrollo se ve desactivado con lo que falta y en producción no sale. Solo admite correos que Google ha verificado. Si ya tenías cuenta con ese correo, se vincula a ella (y, si ese correo no estaba confirmado, se anula la contraseña que tuviera).
 - **Salir**: en el menú del avatar.
 
 Cómo se consigue que nadie vea datos ajenos (`src/lib/db.ts`):
@@ -60,6 +61,19 @@ Cómo se consigue que nadie vea datos ajenos (`src/lib/db.ts`):
 - Los scripts fijan el usuario con `runAsUser` (`src/lib/userContext.ts`).
 
 La sesión es un JWT firmado con `AUTH_SECRET` (Auth.js, `src/auth.ts` y `src/auth.config.ts`).
+
+### Correos
+
+`src/lib/mail.ts` envía los correos con SMTP si `.env` tiene `SMTP_HOST`:
+
+| Variable | Para qué |
+| --- | --- |
+| `SMTP_HOST`, `SMTP_PORT` | Servidor (587 con STARTTLS; 465 con SSL) |
+| `SMTP_USER`, `SMTP_PASSWORD` | Usuario y contraseña del servidor |
+| `MAIL_FROM` | Remitente, por ejemplo `Nuvora <no-responder@tudominio.es>` |
+| `AUTH_URL` | Dirección pública de la app para los enlaces (si no, la de la petición) |
+
+Sin SMTP, en desarrollo cada correo se guarda en `storage/correos/` (un `.html`) y su enlace sale en la consola de `npm run dev`. En producción, sin SMTP, el registro falla.
 
 ### Entrar con Google
 

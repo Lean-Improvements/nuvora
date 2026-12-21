@@ -6,7 +6,7 @@ import type { NextAuthConfig } from "next-auth";
 import Google from "next-auth/providers/google";
 
 /** Páginas que se ven sin haber entrado. */
-export const PUBLIC_PATHS = ["/entrar", "/registro"];
+export const PUBLIC_PATHS = ["/entrar", "/registro", "/verifica", "/verificar"];
 
 export const googleEnabled = Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
 
