@@ -40,7 +40,7 @@ Si ves dos números de versión, está listo.
 3. Descarga el código y entra en la carpeta (cambia la dirección por la del repositorio):
 
    ```powershell
-   git clone https://github.com/leanimprovements/nuvora.git
+   git clone https://github.com/ismaelml-lang/nuvora.git
    cd nuvora
    ```
 
