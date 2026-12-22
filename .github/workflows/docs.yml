@@ -1,0 +1,80 @@
+name: docs
+
+# Construye el manual de usuario (docs/, Astro + Starlight) y lo publica en GitHub Pages.
+#
+# - Pull request a `dev` que toca el manual: solo construye. Un enlace interno o
+#   un ancla rotos (starlight-links-validator) fallan aquí, en la revisión.
+# - Push a `main`: construye y despliega, así el manual publicado coincide con la
+#   versión publicada de la app.
+# - Ejecución manual: construye en cualquier rama; solo despliega desde `main`.
+#
+# Configuración, una vez (necesita un administrador del repositorio):
+#   1. Settings → Pages → Build and deployment → Source: GitHub Actions.
+#   2. Settings → Environments → github-pages → Deployment branches: solo `main`.
+#      El `if` del job de despliegue está en este fichero, que cualquier rama puede
+#      cambiar; la regla del entorno es la que una rama no puede saltarse.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    branches: [dev]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un push nuevo a un PR sustituye a su build; un despliegue a Pages nunca se corta a medias.
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Docs · build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Historial completo: la fecha «Última actualización» de cada página sale de git.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: docs/.nvmrc
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Construir
+        run: npm run build
+      - name: Subir el sitio
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs/dist
+
+  deploy:
+    name: Docs · deploy
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write      # publicar en GitHub Pages
+      id-token: write   # demostrar que el despliegue viene de este workflow (OIDC)
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

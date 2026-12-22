@@ -341,8 +341,30 @@ Para conectar un OCR real, implementa `InvoiceExtractor` (`src/lib/domain/types.
 
 ## Documentación
 
-- [Manual de usuario](docs/index.md), publicado con GitHub Pages.
+- [Manual de usuario](https://lean-improvements.github.io/nuvora/), publicado en GitHub Pages. Está hecho con **Astro 7.3.8 + Starlight 0.42.7** y el tema por defecto de Starlight.
 - Este README describe qué hace cada parte y cómo está organizado el código.
+
+### El manual
+
+Vive en `docs/`, un proyecto aparte de la app con sus propias dependencias:
+
+| Qué | Dónde |
+| --- | --- |
+| Páginas (Markdown) | `docs/src/content/docs/*.md` |
+| Capturas | `docs/src/assets/img/` |
+| Menú lateral y opciones | `docs/astro.config.mjs` |
+| Dirección publicada y repositorio | `docs/site.config.mjs` |
+
+```powershell
+cd docs
+npm install
+npm run dev      # http://localhost:4321/nuvora/
+npm run build    # genera docs/dist y comprueba todos los enlaces internos
+```
+
+Los enlaces entre páginas llevan la base: `/nuvora/dinero/#ingresos`. Para fijar el ancla de una sección, añade `{#ancla}` al final del título. Los avisos se escriben como `:::note[Nota]`, `:::tip[Consejo]` o `:::caution[Importante]`.
+
+El workflow `.github/workflows/docs.yml` construye el manual en cada pull request a `dev` que lo toca, y lo publica en GitHub Pages al hacer push a `main`.
 
 ## Contribuir
 
