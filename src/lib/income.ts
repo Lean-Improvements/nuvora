@@ -3,6 +3,7 @@
  * La lógica está en src/lib/domain/income.ts.
  */
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { counts, loadExpenses, me, myAmount } from "./expenses";
 import { averageMonthlyIncome, INCOME_KINDS, monthlyFlow, recurringIncomes, savingsRate, untilPayday, yearIncome, type IncomeKind } from "./domain/income";
 
@@ -60,7 +61,7 @@ function check(input: IncomeInput) {
 export async function saveIncome(id: string | null, input: IncomeInput) {
   check(input);
   const data = { ...input, source: input.source.trim() };
-  return id ? prisma.income.update({ where: { id }, data }) : prisma.income.create({ data });
+  return id ? prisma.income.update({ where: { id }, data }) : prisma.income.create({ data: { ...data, userId: await currentUserId() } });
 }
 
 export async function deleteIncome(id: string) {
@@ -74,7 +75,7 @@ export async function receiveExpected(key: string, now = new Date()) {
   const last = await prisma.income.findFirstOrThrow({ where: { source: r.source, kind: r.kind, recurring: true }, orderBy: { date: "desc" } });
   const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   return prisma.income.create({
-    data: { date: today, amount: last.amount, gross: last.gross, withheld: last.withheld, kind: last.kind, source: last.source, recurring: true, accountId: last.accountId },
+    data: { userId: await currentUserId(),  date: today, amount: last.amount, gross: last.gross, withheld: last.withheld, kind: last.kind, source: last.source, recurring: true, accountId: last.accountId },
   });
 }
 

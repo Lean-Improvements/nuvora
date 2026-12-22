@@ -508,3 +508,28 @@ section.card-pad > h2 + p.muted { margin: 8px 0 14px; }
   .share-table th:last-child, .share-table td:last-child { width: 76px; }
   .share-table th, .share-table td { padding: 6px 4px; }
 }
+
+/* ── Entrar y registrarse ─────────────────────────────── */
+.auth-page { min-height: calc(100vh - 40px); display: grid; place-items: center; padding: 32px 16px; }
+.auth-card { width: min(440px, 100%); padding: 32px 30px; display: flex; flex-direction: column; gap: 16px; }
+.auth-brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; }
+.auth-brand svg { width: 34px; height: 34px; }
+.auth-card h1 { font-size: 1.7rem; margin: 6px 0 0; }
+.auth-sub { color: var(--muted); margin: -8px 0 4px; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth-form .btn, .auth-google { width: 100%; justify-content: center; }
+.auth-google svg { width: 20px; height: 20px; }
+.auth-hint { font-size: 0.8rem; color: var(--muted); }
+.auth-alt { text-align: center; color: var(--muted); font-size: 0.9rem; }
+.auth-alt a { color: var(--accent); font-weight: 700; }
+.auth-or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.85rem; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth-demo { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--mark-soft, rgba(242, 190, 46, 0.18)); font-size: 0.85rem; }
+.auth-demo span { font-family: var(--f-mono); }
+.user-menu .nav-menu form { margin: 0; }
+.user-menu .nav-menu .signout { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: none; border: 0; font: inherit; font-weight: 600; font-size: 0.9rem; color: var(--warn); cursor: pointer; text-align: left; }
+.user-menu .nav-menu .signout:hover { background: var(--bg); }
+.user-menu .nav-menu .signout svg { color: var(--warn); }
+.auth-cta { width: 100%; justify-content: center; text-decoration: none; }
+.auth-sent { padding: 12px 14px; border-radius: 12px; background: var(--accent-soft, rgba(60, 199, 177, 0.15)); font-size: 0.9rem; }
+.auth-demo.dev span { font-family: inherit; }

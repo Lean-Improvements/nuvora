@@ -1,4 +1,5 @@
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { analyzeSavings, type SavingsReport } from "./domain/savings";
 import { loadExpenses, savingsInputs } from "./expenses";
 
@@ -47,7 +48,7 @@ async function withDelta(s: { id: string; createdAt: Date; trigger: string; reas
 export async function recalculateSavings(trigger: SavingsTrigger, reason: string): Promise<SavedSavings> {
   const report = await savingsReport();
   const snap = await prisma.savingsSnapshot.create({
-    data: {
+    data: { userId: await currentUserId(), 
       trigger,
       reason,
       yearly: report.yearly,
