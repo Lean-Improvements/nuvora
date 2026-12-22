@@ -19,7 +19,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'Español', lang: 'es' } },
       social: [{ icon: 'github', label: 'GitHub', href: REPO_URL }],
-      editLink: { baseUrl: `${REPO_URL}/edit/${EDIT_BRANCH}/docs/` },
+      editLink: { baseUrl: `${REPO_URL}/edit/${EDIT_BRANCH}/docs/manual-de-usuario/` },
       // Necesita el historial completo: el despliegue hace checkout con fetch-depth 0.
       lastUpdated: true,
       // Falla el build ante un enlace interno o un ancla rotos. Los enlaces a
