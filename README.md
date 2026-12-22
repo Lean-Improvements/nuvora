@@ -346,20 +346,20 @@ Para conectar un OCR real, implementa `InvoiceExtractor` (`src/lib/domain/types.
 
 ### El manual
 
-Vive en `docs/`, un proyecto aparte de la app con sus propias dependencias:
+Vive en `docs/manual-de-usuario/`, un proyecto aparte de la app con sus propias dependencias:
 
 | Qué | Dónde |
 | --- | --- |
-| Páginas (Markdown) | `docs/src/content/docs/*.md` |
-| Capturas | `docs/src/assets/img/` |
-| Menú lateral y opciones | `docs/astro.config.mjs` |
-| Dirección publicada y repositorio | `docs/site.config.mjs` |
+| Páginas (Markdown, una carpeta por sección de la app) | `docs/manual-de-usuario/src/content/docs/` |
+| Capturas | `docs/manual-de-usuario/src/assets/img/` |
+| Menú lateral y opciones | `docs/manual-de-usuario/astro.config.mjs` |
+| Dirección publicada y repositorio | `docs/manual-de-usuario/site.config.mjs` |
 
 ```powershell
-cd docs
+cd docs/manual-de-usuario
 npm install
 npm run dev      # http://localhost:4321/nuvora/
-npm run build    # genera docs/dist y comprueba todos los enlaces internos
+npm run build    # genera dist/ y comprueba todos los enlaces internos
 ```
 
 Los enlaces entre páginas llevan la base: `/nuvora/dinero/#ingresos`. Para fijar el ancla de una sección, añade `{#ancla}` al final del título. Los avisos se escriben como `:::note[Nota]`, `:::tip[Consejo]` o `:::caution[Importante]`.
