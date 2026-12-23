@@ -5,6 +5,8 @@ import { MobileBar, NavLinks, SectionNav, UploadButton, UserMenu } from "@/compo
 import { SearchIconButton, SearchPalette } from "@/components/Search";
 import { Logo } from "@/components/Icons";
 import { getExtractor } from "@/lib/extraction";
+import { auth } from "@/auth";
+import { signOutAction } from "./auth-actions";
 import "./globals.css";
 import "./premium.css";
 
@@ -19,8 +21,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0a332e" };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const simulated = getExtractor().name === "mock";
+  const user = (await auth())?.user;
+  if (!user?.id) {
+    // Entrar y registrarse: sin menús ni datos.
+    return (
+      <html lang="es" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+        <body>
+          <main className="container">{children}</main>
+        </body>
+      </html>
+    );
+  }
   return (
     <html lang="es" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
@@ -43,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   Demo
                 </span>
               )}
-              <UserMenu />
+              <UserMenu name={user.name ?? user.email ?? "Tú"} email={user.email ?? ""} signOut={signOutAction} />
             </div>
           </div>
         </header>

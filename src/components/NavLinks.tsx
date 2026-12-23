@@ -99,7 +99,8 @@ export function UploadButton() {
 }
 
 /** Menú de usuario: personas, cuentas, privacidad y descargar los datos. */
-export function UserMenu() {
+export function UserMenu({ name, email, signOut }: { name: string; email: string; signOut: () => Promise<void> }) {
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
   useEffect(() => {
@@ -116,13 +117,13 @@ export function UserMenu() {
     <details ref={ref} className="user-menu">
       <summary aria-label="Tu cuenta">
         <span className="me" aria-hidden="true">
-          AG
+          {initials}
         </span>
       </summary>
       <div className="nav-menu">
         <div className="who">
-          <b>Alex García</b>
-          <span>Nuvora Premium · datos de ejemplo</span>
+          <b>{name}</b>
+          <span>{email}</span>
         </div>
         <Link href="/compartidos">
           <UsersIcon /> Personas con las que compartes
@@ -139,6 +140,11 @@ export function UserMenu() {
         <a href="/api/export">
           <DownloadIcon /> Descargar mis datos
         </a>
+        <form action={signOut}>
+          <button className="signout">
+            <LockIcon /> Salir
+          </button>
+        </form>
       </div>
     </details>
   );

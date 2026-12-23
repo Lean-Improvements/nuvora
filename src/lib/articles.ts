@@ -1,5 +1,6 @@
 import type { Article } from "@prisma/client";
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { articleMatchKey, articleNameFromLine, validateArticle, type ArticleField, type ArticleInput } from "./domain/article";
 import { fillEmpty } from "./domain/party";
 
@@ -30,14 +31,14 @@ export async function syncInvoiceArticles(invoiceId: string, { autoCreate }: { a
   for (const line of inv.lines) {
     if (line.articleId) continue;
     const matchKey = articleMatchKey(inv.supplierKey, line.code, line.description);
-    let article = await prisma.article.findUnique({ where: { matchKey } });
+    let article = await prisma.article.findFirst({ where: { matchKey } });
     if (!article && !autoCreate) {
       result.pending++;
       continue;
     }
     if (!article) {
       article = await prisma.article.create({
-        data: {
+        data: { userId: await currentUserId(), 
           matchKey,
           code: line.code,
           name: articleNameFromLine(line.description),
@@ -84,7 +85,7 @@ export interface ArticleUpsertResult {
 
 async function supplierIdFor(key: string | null): Promise<string | null> {
   if (!key) return null;
-  return (await prisma.company.findUnique({ where: { key }, select: { id: true } }))?.id ?? null;
+  return (await prisma.company.findFirst({ where: { key }, select: { id: true } }))?.id ?? null;
 }
 
 /** Alta de un producto. Si ya existe (mismo comercio y referencia o nombre), completa los campos vacíos. */
@@ -92,14 +93,14 @@ export async function upsertArticle(input: Partial<ArticleInput>, source: Articl
   const { data, errors } = validateArticle(input);
   if (Object.keys(errors).length) throw new ArticleValidationError(errors);
   const matchKey = articleMatchKey(data.merchantKey, data.code, data.name);
-  const existing = await prisma.article.findUnique({ where: { matchKey } });
+  const existing = await prisma.article.findFirst({ where: { matchKey } });
   const supplierId = await supplierIdFor(data.merchantKey);
   if (existing) {
     const changes: Record<string, unknown> = fillEmpty(existing, { ...data, supplierId });
     const article = Object.keys(changes).length ? await prisma.article.update({ where: { id: existing.id }, data: changes }) : existing;
     return { article, created: false, filled: Object.keys(changes) };
   }
-  const article = await prisma.article.create({ data: { ...data, matchKey, supplierId, source } });
+  const article = await prisma.article.create({ data: { userId: await currentUserId(),  ...data, matchKey, supplierId, source } });
   return { article, created: true, filled: [] };
 }
 
@@ -107,7 +108,7 @@ export async function updateArticle(id: string, input: Partial<ArticleInput>): P
   const { data, errors } = validateArticle(input);
   if (Object.keys(errors).length) throw new ArticleValidationError(errors);
   const matchKey = articleMatchKey(data.merchantKey, data.code, data.name);
-  const clash = await prisma.article.findUnique({ where: { matchKey } });
+  const clash = await prisma.article.findFirst({ where: { matchKey } });
   if (clash && clash.id !== id) throw new ArticleValidationError({ name: `Ya existe «${clash.name}» en ese comercio.` });
   return prisma.article.update({ where: { id }, data: { ...data, matchKey, supplierId: await supplierIdFor(data.merchantKey) } });
 }

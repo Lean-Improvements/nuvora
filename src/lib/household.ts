@@ -1,4 +1,5 @@
 import { prisma } from "./db";
+import { currentUserId } from "./userContext";
 import { budgetReport } from "./domain/budgets";
 import { comparePrices } from "./domain/prices";
 import { balances, settle, splitEqually, validateShares } from "./domain/sharing";
@@ -23,7 +24,7 @@ export async function setBudget(category: string, monthlyLimit: number | null): 
     await prisma.budget.deleteMany({ where: { category } });
     return;
   }
-  await prisma.budget.upsert({ where: { category }, create: { category, monthlyLimit }, update: { monthlyLimit } });
+  await prisma.budget.upsert({ where: { userId_category: { userId: await currentUserId(), category } }, create: { userId: await currentUserId(), category, monthlyLimit }, update: { monthlyLimit } });
 }
 
 // ── Suscripciones y recibos ──
@@ -72,7 +73,7 @@ export async function addPerson(name: string) {
   if (!clean) throw new Error("Escribe un nombre.");
   const all = await people();
   if (all.some((p) => p.name.toLowerCase() === clean.toLowerCase())) throw new Error(`Ya tienes a ${clean}.`);
-  return prisma.person.create({ data: { name: clean, color: COLORS[all.length % COLORS.length] } });
+  return prisma.person.create({ data: { userId: await currentUserId(),  name: clean, color: COLORS[all.length % COLORS.length] } });
 }
 
 /** Borra una persona. No se puede si aparece en algún gasto compartido (quedarían cuentas sin cuadrar). */
