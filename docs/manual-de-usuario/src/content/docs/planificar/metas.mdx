@@ -5,6 +5,10 @@ sidebar:
   order: 3
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 En **Metas** ahorras para lo que te importa: un viaje, un colchón para imprevistos, el coche… Le pones nombre, importe y, si quieres, fecha, y Nuvora te dice cuánto apartar cada mes y cuándo llegarás a tu ritmo. También puedes mover a tus metas lo que Nuvora ya te ha ahorrado. Está en **Planificar › Metas**. También llegas desde el bloque de metas de [Inicio](/nuvora/inicio/).
 
 ![Pestaña Metas](../../../assets/img/metas.png)
@@ -74,6 +78,8 @@ Si creas una meta con fecha, saldrá **Vas con retraso** hasta que apartes algo,
 
 ## Cómo crear una meta
 
+<Steps>
+
 1. Ve a **Planificar › Metas**.
 2. En el panel **Nueva meta**, escribe **¿Para qué ahorras?** (por ejemplo, «Viaje a la costa»). Es obligatorio.
 3. Escribe **Cuánto necesitas** (por ejemplo, `600` o `600,50`). Es obligatorio y tiene que ser mayor que cero.
@@ -81,14 +87,20 @@ Si creas una meta con fecha, saldrá **Vas con retraso** hasta que apartes algo,
 5. Elige el **Tipo**: **Viaje**, **Casa**, **Coche**, **Colchón de emergencia**, **Regalo** u **Otra meta**. Solo cambia el icono.
 6. Pulsa **Crear meta**.
 
+</Steps>
+
 Si falta algo, Nuvora te lo dice: «Ponle nombre a la meta» o «¿Cuánto quieres ahorrar?». Lo que escribiste no se pierde.
 
 Cada meta nueva recibe un color para distinguirla. Por ahora no se puede editar una meta después de crearla: si te equivocas, bórrala y créala de nuevo.
 
 ## Cómo añadir o sacar dinero
 
+<Steps>
+
 1. En la tarjeta de la meta, escribe el importe en la casilla **Importe**.
 2. Pulsa **Añadir** para apartarlo o **Sacar** para retirarlo.
+
+</Steps>
 
 Cada movimiento se guarda con la fecha de hoy y aparece en **Movimientos**. Las retiradas salen en negativo.
 
@@ -96,8 +108,12 @@ Cada movimiento se guarda con la fecha de hoy y aparece en **Movimientos**. Las 
 
 Nuvora lleva la cuenta de lo que te ha ayudado a ahorrar: duplicados que no pagaste dos veces, reclamaciones ganadas, bajas de suscripciones y compras en la tienda más barata. Lo ves en [Tu ahorro](/nuvora/ahorrar/tu-ahorro/). La parte que aún no has llevado a ninguna meta es el **Ahorro por apartar**.
 
+<Steps>
+
 1. Busca la meta a la que quieres llevarlo.
 2. Pulsa **Apartar** (el botón dice el importe, por ejemplo **Apartar 85,40 €**).
+
+</Steps>
 
 Se aparta **todo** el ahorro pendiente en esa meta de una vez. El botón no aparece si no tienes ahorro por apartar ni en las metas ya conseguidas.
 
@@ -105,12 +121,16 @@ En [Inicio](/nuvora/inicio/), **Qué hacer ahora** te recuerda «Mueve … a tus
 
 ## Cómo borrar una meta
 
+<Steps>
+
 1. Pulsa **Borrar meta** al pie de la tarjeta.
 2. Confirma el mensaje «¿Borrar la meta … y sus aportaciones?».
 
+</Steps>
+
 Se borran la meta y todos sus movimientos, y no se puede deshacer. Si habías apartado en ella ahorro de Nuvora, ese importe vuelve a **Ahorro por apartar**.
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si quieres repartir el ahorro de Nuvora entre varias metas
 

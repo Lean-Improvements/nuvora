@@ -5,11 +5,15 @@ sidebar:
   order: 4
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 La pestaña **Comercios** te enseña dónde gastas y cuánto en cada sitio: supermercados, restaurantes, la compañía de la luz o la del móvil. Los comercios se dan de alta casi solos desde tus tickets, con los datos ya leídos. Está en **Dinero › Comercios**.
 
 ![Pestaña Comercios](../../../assets/img/comercios.png)
 
-## Nuevos en tus tickets {#nuevos}
+## Nuevos en tus tickets \{#nuevos}
 
 Si alguno de tus gastos es de un comercio que aún no está en tu lista, arriba verás el bloque **Nuevos en tus tickets**. De cada uno ves:
 
@@ -45,12 +49,16 @@ Pulsa un comercio para abrir su ficha.
 
 ### Cómo buscar un comercio
 
+<Steps>
+
 1. Escribe en la caja **Buscar por nombre, población, categoría…**. También puedes buscar por NIF.
 2. Pulsa Intro.
 
+</Steps>
+
 Si no hay resultados verás **Nada coincide con «…».** Si aún no tienes comercios, verás **Todavía no hay comercios. Sube tickets y aparecerán aquí.**
 
-## La ficha de un comercio {#ficha}
+## La ficha de un comercio \{#ficha}
 
 Arriba ves el nombre, el NIF (o **Sin NIF**), la población y la categoría. Para volver, pulsa **Comercios** arriba a la izquierda.
 
@@ -81,13 +89,17 @@ Para cambiarlos, edita lo que quieras y pulsa **Guardar cambios**. Verás **Dato
 
 ### Cómo eliminar un comercio
 
+<Steps>
+
 1. En la ficha, al final de **Datos**, pulsa **Eliminar**.
 2. Lee el aviso **¿Eliminar …? Sus facturas se conservan.**
 3. Pulsa **Sí, eliminar** (o **Cancelar**).
 
+</Steps>
+
 Se borra solo la ficha del comercio. Sus gastos y productos se conservan, pero dejan de estar vinculados; el comercio volverá a aparecer en **Nuevos en tus tickets**.
 
-## Cómo dar de alta un comercio {#alta}
+## Cómo dar de alta un comercio \{#alta}
 
 Puedes hacerlo de dos formas:
 
@@ -96,9 +108,13 @@ Puedes hacerlo de dos formas:
 
 Después:
 
+<Steps>
+
 1. Revisa o rellena los campos (la tabla de abajo).
 2. Pulsa **Dar de alta**.
 3. Se abre la ficha del comercio con el mensaje **Comercio dado de alta.** y, si tenía gastos, cuántos se han vinculado.
+
+</Steps>
 
 | Campo | Notas |
 | --- | --- |
@@ -116,7 +132,7 @@ Si algo está mal, verás **Revisa los campos marcados.** y, junto al campo, el 
 Si el comercio ya existe (mismo NIF o, sin NIF, mismo nombre), Nuvora no lo duplica: completa los datos que le faltaban y vincula sus gastos.
 :::
 
-## Si algo no va como esperas {#problemas}
+## Solución de problemas \{#problemas}
 
 ### Si un comercio aparece dos veces en «Nuevos en tus tickets»
 

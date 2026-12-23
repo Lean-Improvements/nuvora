@@ -1,0 +1,86 @@
+---
+/**
+ * Vídeo de una página del manual: empieza solo, sin sonido y en bucle, con sus
+ * controles. Es el componente de la guía de LeanPortfolio (AGPL-3.0).
+ *
+ * `src` y `poster` son rutas dentro de `public/` y nunca llevan la base del
+ * sitio: se añade aquí. Si el vídeo aún no está, sale la carátula o un aviso en
+ * lugar de romper el build.
+ */
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { base, publicDir } from 'astro:config/server';
+
+interface Props {
+  /** MP4 dentro de `public/`, con `/` delante: `/videos/primeros-pasos.mp4`. */
+  src: string;
+  /** Imagen dentro de `public/` que se ve antes de reproducir. */
+  poster?: string;
+  /** Qué enseña el vídeo, para lectores de pantalla. Por defecto, el título de la página. */
+  title?: string;
+}
+
+const { src, poster, title = Astro.locals.starlightRoute.entry.data.title } = Astro.props;
+
+const publicRoot = String(publicDir);
+const publicPath = publicRoot.startsWith('file:') ? fileURLToPath(publicRoot) : publicRoot;
+const isPublished = (file: string) => existsSync(`${publicPath.replace(/\/$/, '')}${file}`);
+const withBase = (file: string) => `${base.replace(/\/$/, '')}${file}`;
+
+const videoUrl = isPublished(src) ? withBase(src) : undefined;
+const posterUrl = poster && isPublished(poster) ? withBase(poster) : undefined;
+---
+
+{
+  videoUrl ? (
+    <video
+      class="guide-video"
+      src={videoUrl}
+      poster={posterUrl}
+      aria-label={title}
+      muted
+      autoplay
+      loop
+      playsinline
+      controls
+      preload="metadata"
+      data-guide-video
+    />
+  ) : posterUrl ? (
+    <img class="guide-video" src={posterUrl} alt={title} loading="lazy" />
+  ) : (
+    <div class="guide-video guide-video-placeholder" role="img" aria-label={title}>
+      <span>{Astro.locals.t('guideVideo.placeholder')}</span>
+    </div>
+  )
+}
+
+<script>
+  // Quien pide menos movimiento en su sistema ve la carátula y los controles.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-guide-video]')) {
+      video.autoplay = false;
+      video.pause();
+    }
+  }
+</script>
+
+<style>
+  .guide-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-gray-6);
+  }
+
+  .guide-video-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+</style>

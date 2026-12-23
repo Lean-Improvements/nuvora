@@ -1,0 +1,49 @@
+/* Tema del manual: el mismo de la guía de LeanPortfolio (apps/docs/src/styles/theme.css).
+ *
+ * Los colores son tokens del sistema de diseño de Lean Improvements
+ * (github.com/Lean-Improvements/open-design-system-li, v1.0.0, licencia MIT,
+ * © 2026 Lean Improvements); junto a cada valor va el nombre de su token. Las
+ * tipografías son las de sus ficheros tokens/fonts.css y tokens/typography.css,
+ * copiadas aquí para no depender de un paquete instalado desde git.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --sl-font: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', ui-monospace, monospace;
+
+  /* Oscuro (el tema por defecto de Starlight). */
+  --sl-color-accent-low: rgba(245, 78, 0, 0.15); /* --lp-primary-soft (dark) */
+  --sl-color-accent: #f54e00; /* --lp-primary */
+  --sl-color-accent-high: #f54e00; /* --lp-primary: links, 4.8:1 on --lp-bg */
+  --sl-color-text-invert: #1f1d18; /* --lp-bg: text on the accent, 4.8:1 */
+
+  --sl-color-white: #f6f3eb; /* --lp-ink */
+  --sl-color-gray-1: #f6f3eb; /* --lp-ink */
+  --sl-color-gray-2: #d7d0c2; /* --lp-body */
+  --sl-color-gray-3: #aaa392; /* --lp-muted */
+  --sl-color-gray-4: #615b50; /* --lp-line-strong */
+  --sl-color-gray-5: #454037; /* --lp-line */
+  --sl-color-gray-6: #2a2721; /* --lp-surface */
+  --sl-color-black: #1f1d18; /* --lp-bg */
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: rgba(245, 78, 0, 0.08); /* --lp-primary-soft */
+  --sl-color-accent: #d04200; /* --lp-primary-active: links, 4.7:1 on white */
+  --sl-color-accent-high: #26251e; /* --lp-ink: text on accent-low */
+  /* Se repite: si no, el valor oscuro de arriba también ganaría en claro. */
+  --sl-color-text-invert: var(--sl-color-black);
+
+  --sl-color-white: #26251e; /* --lp-ink */
+  --sl-color-gray-1: #26251e; /* --lp-ink */
+  --sl-color-gray-2: #5a5852; /* --lp-body */
+  --sl-color-gray-3: #5a5852; /* --lp-body (--lp-muted is 3.8:1 on cream) */
+  --sl-color-gray-4: #807d72; /* --lp-muted */
+  --sl-color-gray-5: #cfcdc4; /* --lp-line-strong */
+  --sl-color-gray-6: #e6e5e0; /* --lp-line */
+  --sl-color-gray-7: #f7f7f4; /* --lp-bg */
+  --sl-color-black: #ffffff; /* --lp-surface */
+
+  --sl-color-bg-sidebar: var(--sl-color-gray-7);
+}

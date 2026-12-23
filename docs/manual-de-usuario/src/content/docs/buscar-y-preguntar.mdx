@@ -5,6 +5,10 @@ sidebar:
   order: 2
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 Una sola caja para encontrar cualquier cosa de Nuvora y para hacer preguntas sobre tus gastos, como «¿Cuánto llevo en el súper este mes?». Las respuestas se calculan con tus tickets, al céntimo y sin enviar nada fuera de tu equipo.
 
 ![Buscador de Nuvora](../../assets/img/buscar.png)
@@ -34,6 +38,8 @@ Abajo tienes un recordatorio de las teclas: **↑ ↓** para moverte, **Enter** 
 
 ## Cómo buscar
 
+<Steps>
+
 1. Abre el buscador.
 2. Escribe lo que buscas: una pestaña («garantía», «renta»), un comercio («Fresco») o un producto («aceite»).
 3. Los resultados aparecen solos mientras escribes, en este orden:
@@ -43,6 +49,8 @@ Abajo tienes un recordatorio de las teclas: **↑ ↓** para moverte, **Enter** 
    - y siempre, al final, **Buscar «…» en tus gastos**, que abre [Gastos](/nuvora/dinero/gastos/) con esa búsqueda.
 4. Muévete con las flechas **↑** y **↓**, o con el ratón.
 5. Pulsa **Enter** o haz clic para abrir el resultado.
+
+</Steps>
 
 Nuvora encuentra un resultado cuando contiene todas las palabras que escribes, sin importar mayúsculas ni tildes. Las páginas también se encuentran por palabras relacionadas: «hacienda» lleva a **Renta**, «baja» a **Suscripciones** y «exportar» a **Gastos** y **Privacidad**.
 
@@ -58,10 +66,14 @@ Nuvora encuentra un resultado cuando contiene todas las palabras que escribes, s
 
 ### En el buscador
 
+<Steps>
+
 1. Abre el buscador.
 2. Escribe la pregunta tal como la dirías, por ejemplo «¿Cuánto gasté en restaurantes el mes pasado?».
 3. La respuesta aparece sola encima de los resultados, en una tarjeta.
 4. Si quieres ver los gastos de los que sale la cifra, pulsa **Ver los gastos** (o **Ver ingresos**) en la tarjeta.
+
+</Steps>
 
 Nuvora trata lo que escribes como una pregunta cuando lleva signos de interrogación o empieza por «cuánto», «dónde», «qué», «cuál», «en qué», «me deben» o «debo». También intenta responder si escribes dos o más palabras que no coinciden con ninguna página, comercio ni producto.
 
@@ -71,10 +83,14 @@ En el buscador, la tecla **Enter** abre el resultado marcado de la lista, no la 
 
 ### En Inicio
 
+<Steps>
+
 1. Ve a [Inicio](/nuvora/inicio/) y busca la caja **Pregunta a Nuvora**.
 2. Escribe la pregunta.
 3. Pulsa **Preguntar** o la tecla **Enter**. Mientras calcula, el botón dice **Pensando…**.
 4. Lee la respuesta. Debajo de la caja tienes cuatro preguntas de ejemplo: pulsa una para hacerla directamente.
+
+</Steps>
 
 Si Nuvora no entiende lo que escribes, verás «No he entendido la pregunta. Prueba con una de estas:» y las preguntas de ejemplo.
 
@@ -135,7 +151,7 @@ Si no dices ningún periodo, Nuvora usa **este mes** para categorías y totales,
 
 Para comparar, tienes que haber comprado ese producto en **al menos dos tiendas distintas**. Si no, verás «No lo tengo en dos tiendas». Si tus amigos lo han visto más barato que en cualquiera de tus tiendas, la respuesta te dice dónde y cuánto, pero nunca quién lo compró.
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si Nuvora no entiende la pregunta
 

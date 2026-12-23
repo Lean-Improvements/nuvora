@@ -1,0 +1,166 @@
+---
+title: Primeros pasos
+description: Qué es Nuvora, cómo instalarla y arrancarla en tu equipo con Windows y cómo está organizada.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import GuideVideo from '../../components/GuideVideo.astro';
+
+## Qué hace
+
+Haz una foto al ticket. Nuvora hace el resto.
+
+Nuvora es un gestor de gastos, ingresos y ahorro que trabaja con tus **tickets y facturas**. Subes una foto o un PDF y Nuvora:
+
+- lee el comercio, la fecha, los productos y el total;
+- comprueba que no te hayan cobrado de más;
+- detecta tickets y cargos repetidos;
+- clasifica el gasto y lo suma a tu presupuesto.
+
+Es software libre (AGPL-3.0) y se usa en tu propio equipo: los datos se guardan en él y no salen de ahí.
+
+## Vídeo
+
+<GuideVideo
+  src="/videos/primeros-pasos.mp4"
+  poster="/videos/primeros-pasos.jpg"
+  title="Recorrido por Nuvora: Inicio, el buscador, Subir y las cuatro secciones con sus pestañas"
+/>
+
+## Paso a paso
+
+Necesitas **Windows 10 u 11** con PowerShell (viene instalado), **Node.js 20 o posterior** (versión LTS, de la web oficial de Node.js), **Git** y un navegador actual (Edge, Chrome o Firefox).
+
+<Steps>
+
+1. **Comprueba Node.js.** Abre PowerShell y escribe:
+
+   ```powershell
+   node --version
+   npm --version
+   ```
+
+   Si ves dos números de versión, está listo.
+
+2. **Descarga Nuvora.** Ve a la carpeta donde quieras guardarla, por ejemplo tus documentos, y descarga el código:
+
+   ```powershell
+   cd $HOME\Documents
+   git clone https://github.com/Lean-Improvements/nuvora.git
+   cd nuvora
+   ```
+
+3. **Prepara la configuración.** Crea el fichero `.env`, si no existe, y la clave que firma las sesiones:
+
+   ```powershell
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   node -e "console.log('AUTH_SECRET=' + require('crypto').randomBytes(32).toString('base64'))" | Add-Content .env
+   ```
+
+4. **Instala las dependencias y crea la base de datos.** El último comando carga un año de gastos de ejemplo:
+
+   ```powershell
+   npm install
+   npx prisma migrate dev
+   npm run seed
+   ```
+
+5. **Arranca Nuvora.**
+
+   ```powershell
+   npm run dev
+   ```
+
+   Cuando veas el mensaje `Ready`, abre `http://localhost:3000` en el navegador. Para pararla, pulsa **Ctrl + C** en la misma ventana.
+
+6. **Entra.** Crea tu cuenta o usa la de demostración: lo tienes en [Tu cuenta](/nuvora/cuenta/).
+
+7. **Sube tus primeros tickets.** Pulsa **Subir**: mira [Subir tickets y facturas](/nuvora/subir/). Después, [apunta tu nómina](/nuvora/dinero/ingresos/), [pon un presupuesto](/nuvora/planificar/presupuesto/) y [crea una meta](/nuvora/planificar/metas/).
+
+</Steps>
+
+Los pasos 1 a 4 solo hacen falta la primera vez. A partir de entonces basta con `npm run dev`.
+
+### Los datos de ejemplo
+
+`npm run seed` carga los datos de la **cuenta de demostración** (`demo@nuvora.test`, contraseña `nuvora-demo`): una persona de ejemplo, **Alex**, con un año de tickets, facturas, nóminas, cuentas, presupuestos, garantías, reclamaciones, metas, personas con las que comparte gastos (Ana y Pablo) y amigos. Todo es ficticio.
+
+<Aside type="caution" title="Importante">
+  `npm run seed` **borra los datos de la cuenta de demostración** y vuelve a cargar los de ejemplo. Las demás cuentas no se tocan.
+</Aside>
+
+### Tickets de prueba
+
+Para probar la subida sin usar tus tickets, genera documentos de ejemplo:
+
+```powershell
+npm run samples
+```
+
+Se crean en las carpetas `demo-facturas`, `samples` y `pruebas-manuales`. Cada una trae un fichero `LEEME.md` que explica qué caso prueba cada documento. Este comando no sube nada: los subes tú desde [Subir](/nuvora/subir/).
+
+## Cómo sacarle partido
+
+### Para qué sirve
+
+A diferencia de la aplicación de tu banco, Nuvora sabe **qué compras**, no solo cuánto pagas. Por eso puede:
+
+- vigilar los plazos de **devolución y garantía**;
+- escribirte las **reclamaciones**;
+- calcular **tu propia inflación** y detectar la **reduflación**;
+- decirte dónde te sale **más barata la compra**, también con lo que han visto **tus amigos**, sin ver sus tickets;
+- contar el **ahorro que ya has conseguido**;
+- decirte **cuánto te queda hasta la próxima nómina**;
+- responder **preguntas** sobre tus gastos;
+- reunir los gastos que pueden desgravar en la **renta**;
+- ayudarte a ahorrar para tus **metas**.
+
+### Para quién es
+
+Para cualquier persona que quiera saber en qué se le va el dinero y gastar menos sin esfuerzo: quien comparte piso o gastos de pareja, quien paga muchas suscripciones o quien quiere ahorrar para un viaje o un colchón de emergencia.
+
+### Cómo está organizada
+
+Nuvora tiene cinco secciones, siempre en el mismo sitio: en la barra superior en el ordenador y en la barra inferior en el móvil.
+
+| Sección | Pestañas | Para qué sirve |
+| --- | --- | --- |
+| [Inicio](/nuvora/inicio/) | — | Tu mes de un vistazo y lo que toca hacer hoy |
+| [Dinero](/nuvora/dinero/) | [Gastos](/nuvora/dinero/gastos/) · [Ingresos](/nuvora/dinero/ingresos/) · [Cuentas](/nuvora/dinero/cuentas/) · [Comercios](/nuvora/dinero/comercios/) | Lo que entra y lo que sale, con tarjeta, en efectivo o desde cualquier banco |
+| [Planificar](/nuvora/planificar/) | [Presupuesto](/nuvora/planificar/presupuesto/) · [Suscripciones](/nuvora/planificar/suscripciones/) · [Metas](/nuvora/planificar/metas/) · [Compartidos](/nuvora/planificar/compartidos/) | Cuánto gastar, qué pagas cada mes y para qué ahorras |
+| [Ahorrar](/nuvora/ahorrar/) | [Tu ahorro](/nuvora/ahorrar/tu-ahorro/) · [Reclamaciones](/nuvora/ahorrar/reclamaciones/) · [Amigos](/nuvora/ahorrar/amigos/) · [Precios](/nuvora/ahorrar/precios/) · [Productos](/nuvora/ahorrar/productos/) | Lo que ya has ahorrado y dónde ahorrar más |
+| [Papeles](/nuvora/papeles/) | [Garantías](/nuvora/papeles/garantias/) · [Renta](/nuvora/papeles/renta/) · [Privacidad](/nuvora/papeles/privacidad/) | Plazos, deducciones y tus datos |
+
+Además, siempre tienes a mano:
+
+- **Subir**: el botón de la barra superior (en el móvil, el botón central de la barra inferior). Ver [Subir tickets y facturas](/nuvora/subir/).
+- **Buscar o preguntar…**: con **Ctrl + K** o la tecla **/**. Ver [Buscar y preguntar a Nuvora](/nuvora/buscar-y-preguntar/).
+- **El menú del avatar** (arriba a la derecha): personas con las que compartes, amigos y tu código, tarjetas y cuentas, privacidad y datos, y descargar tus datos.
+
+### Un experimento
+
+:::caution[Importante]
+Nuvora es un **experimento y una demo**. Tenlo en cuenta al usarla:
+:::
+- La **lectura de tickets está simulada**: Nuvora no lee de verdad el documento, sino que devuelve datos de ejemplo. No se envía nada fuera de tu equipo.
+- **Todos los comercios, personas y datos son ficticios.** La persona de la demo se llama Alex y comparte gastos con Ana y Pablo.
+- **No se conecta a ningún banco.** De cada cuenta solo guarda un nombre y, si quieres, los últimos 4 dígitos.
+- Los amigos aún no se sincronizan entre aplicaciones: en la demo se simula que aceptan.
+
+## Solución de problemas
+
+### `npm` no se reconoce como comando
+
+Instala Node.js y abre una ventana nueva de PowerShell.
+
+### PowerShell no deja ejecutar `npm` por la directiva de ejecución
+
+Ejecuta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y vuelve a probar.
+
+### El puerto 3000 está ocupado
+
+Cierra la otra aplicación o arranca con `npm run dev -- -p 3001` y abre `http://localhost:3001`.
+
+### La página sale vacía o con errores de base de datos
+
+Comprueba que existe el fichero `.env` y vuelve a ejecutar `npx prisma migrate dev`.

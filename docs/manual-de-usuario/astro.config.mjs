@@ -20,6 +20,7 @@ export default defineConfig({
       locales: { root: { label: 'Español', lang: 'es' } },
       social: [{ icon: 'github', label: 'GitHub', href: REPO_URL }],
       editLink: { baseUrl: `${REPO_URL}/edit/${EDIT_BRANCH}/docs/manual-de-usuario/` },
+      customCss: ['./src/styles/theme.css'],
       // Necesita el historial completo: el despliegue hace checkout con fetch-depth 0.
       lastUpdated: true,
       // Falla el build ante un enlace interno o un ancla rotos. Los enlaces a
@@ -28,7 +29,8 @@ export default defineConfig({
       // Un grupo por sección del menú de Nuvora, con una página por pestaña en el
       // mismo orden que en la app (`sidebar.order` de cada página).
       sidebar: [
-        { label: 'Empieza aquí', items: ['index', 'primeros-pasos', 'cuenta', 'subir'] },
+        { slug: 'index' },
+        { label: 'Empieza aquí', items: ['cuenta', 'subir'] },
         { label: 'Inicio y búsqueda', items: ['inicio', 'buscar-y-preguntar'] },
         { label: 'Dinero', items: [{ autogenerate: { directory: 'dinero' } }] },
         { label: 'Planificar', items: [{ autogenerate: { directory: 'planificar' } }] },

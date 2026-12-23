@@ -5,11 +5,15 @@ sidebar:
   order: 1
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 La pestaña **Gastos** reúne todos tus tickets y facturas en una lista que puedes buscar, filtrar, ordenar y exportar. Desde ella abres la ficha de cada gasto para revisar lo que Nuvora ha leído, corregirlo, repartirlo con otras personas o seguir su garantía. Está en **Dinero › Gastos**; también llegas pulsando **Dinero** en la barra superior.
 
 ![Pestaña Gastos](../../../assets/img/gastos.png)
 
-## Qué ves en la lista {#lista}
+## Qué ves en la lista \{#lista}
 
 Arriba tienes el título **Todos tus tickets y facturas** y dos botones:
 
@@ -37,7 +41,7 @@ La tabla tiene estas columnas:
 | **Total** | El importe del gasto. Si es compartido, debajo aparece un icono de personas con **tu parte**. Púlsalo para ordenar por importe. |
 | **Estado** | **Revisar**, **Correcto** o **Duplicado**, con un icono de alerta si hay errores (rojo) o avisos (amarillo). Pasa el ratón por encima para ver cuántos. |
 
-### Los estados de un gasto {#estados}
+### Los estados de un gasto \{#estados}
 
 - **Correcto**: todo cuadra, o ya lo has revisado y dado por bueno.
 - **Revisar**: hay algo que mirar. Puede ser un **error** (falta el comercio, la fecha o el total; el NIF no es válido; los productos no suman el total; base más IVA no da el total) o solo un **aviso** (fecha futura, un tipo de IVA poco habitual, una lectura con confianza baja).
@@ -45,15 +49,19 @@ La tabla tiene estas columnas:
 
 La lista muestra 25 gastos por página. Abajo tienes **Anterior**, **Siguiente** y **Página N de M**.
 
-## Cómo buscar un gasto {#buscar}
+## Cómo buscar un gasto \{#buscar}
+
+<Steps>
 
 1. Ve a **Dinero › Gastos**.
 2. Escribe en la caja de búsqueda (**Comercio, categoría, número o NIF…**). Puedes poner varias palabras: salen los gastos que las contienen todas, en cualquier orden. No importan las tildes ni las mayúsculas.
 3. Deja de escribir: la lista se actualiza sola en menos de un segundo.
 
+</Steps>
+
 La búsqueda mira el nombre del comercio, su NIF, el número del ticket o factura, el nombre del fichero y la categoría.
 
-## Cómo ordenar {#ordenar}
+## Cómo ordenar \{#ordenar}
 
 En **Ordenar**, elige:
 
@@ -65,7 +73,7 @@ En **Ordenar**, elige:
 
 También puedes pulsar los encabezados **Fecha**, **Comercio** y **Total** de la tabla.
 
-## Cómo filtrar {#filtrar}
+## Cómo filtrar \{#filtrar}
 
 Los filtros se aplican solos al cambiarlos (el texto y los importes, al dejar de escribir). Si tu navegador no ejecuta JavaScript, pulsa **Filtrar**.
 
@@ -92,15 +100,19 @@ Los filtros quedan en la dirección de la página. Guárdala en favoritos para v
 
 Si ningún gasto coincide, verás **Ningún gasto coincide con estos filtros.** y un botón **Quitar filtros**. Si aún no tienes ningún gasto, verás **Todavía no hay gastos.** y el botón **Subir tickets**.
 
-## Cómo exportar a CSV {#exportar}
+## Cómo exportar a CSV \{#exportar}
+
+<Steps>
 
 1. Aplica los filtros que quieras (o ninguno, para exportarlo todo).
 2. Pulsa **Exportar CSV**.
 3. Se descarga un fichero llamado `gastos-AAAA-MM-DD.csv` con la fecha de hoy.
 
+</Steps>
+
 El fichero incluye todos los gastos que cumplen los filtros (no solo la página que ves), en el orden elegido, con estas columnas: **Fecha**, **Comercio**, **NIF**, **Documento**, **Nº**, **Categoría**, **Forma de pago**, **Total**, **Tu parte**, **Compartido**, **Estado**, **Errores** y **Avisos**. Usa punto y coma como separador y coma decimal, así se abre bien en una hoja de cálculo en español.
 
-## La ficha de un gasto {#ficha}
+## La ficha de un gasto \{#ficha}
 
 Pulsa un gasto de la lista para abrir su ficha. Ahí ves todo lo que Nuvora sabe de él. Para volver, pulsa **Gastos** arriba a la izquierda.
 
@@ -137,17 +149,21 @@ Si la factura trae desglose de IVA y no cuadra, el cálculo es **Base** + **IVA*
 
 Nuvora deja un margen de 2 céntimos por redondeos.
 
-### Cómo reclamar un cobro de más {#reclamar}
+### Cómo reclamar un cobro de más \{#reclamar}
 
 Si te cobraron más de lo que suman los productos (o más de base más IVA), aparece el botón **Reclamar el cobro de más**.
+
+<Steps>
 
 1. Pulsa **Reclamar el cobro de más**.
 2. Nuvora prepara el escrito con los datos del ticket y te lleva a la reclamación.
 3. Si ya la habías preparado, el botón es **Ver la reclamación**.
 
+</Steps>
+
 Lo demás se hace en [Reclamaciones](/nuvora/ahorrar/reclamaciones/).
 
-### Cómo revisar un gasto {#revisar}
+### Cómo revisar un gasto \{#revisar}
 
 Un gasto en **Revisar** se arregla de una de estas formas:
 
@@ -157,7 +173,7 @@ Un gasto en **Revisar** se arregla de una de estas formas:
 
 Los errores no se pueden dar por buenos con **Está bien así**: siguen pidiendo revisión hasta que el dato cuadre.
 
-### Cómo resolver un duplicado {#duplicado}
+### Cómo resolver un duplicado \{#duplicado}
 
 Si el gasto está en **Duplicado**, arriba a la derecha verás el recuadro **Lo tenías ya: posible duplicado**, con el motivo:
 
@@ -170,7 +186,7 @@ Debajo se comparan **Este** y **El que ya tenías** (importe, fecha y cuándo se
 - Si de verdad está repetido, pulsa **Borrar el duplicado** y confirma con **Sí, borrar**.
 - Si son dos gastos distintos (por ejemplo, dos cafés iguales el mismo día), pulsa **No es un duplicado**. El gasto vuelve a contar y Nuvora no te lo volverá a señalar.
 
-### Garantía y devolución {#garantia}
+### Garantía y devolución \{#garantia}
 
 Este bloque aparece si el ticket tiene productos de 15 € o más.
 
@@ -182,9 +198,11 @@ Este bloque aparece si el ticket tiene productos de 15 € o más.
 
 Pulsa **Ver todas** para ir a Garantías.
 
-### Cómo compartir un gasto {#compartir}
+### Cómo compartir un gasto \{#compartir}
 
 En **Compartir gasto** repartes un gasto con tu pareja o tus compañeros de piso. Antes tienes que haber añadido a esas personas en [Compartidos](/nuvora/planificar/compartidos/); si no, verás un aviso con el enlace.
+
+<Steps>
 
 1. En **Pagó**, elige quién pagó el gasto (tú aparece como «(tú)»).
 2. En **Entre quiénes se reparte**, marca a las personas.
@@ -192,6 +210,8 @@ En **Compartir gasto** repartes un gasto con tu pareja o tus compañeros de piso
    - **A partes iguales**: Nuvora divide el total y te enseña al lado cuánto toca a cada uno. Si sobra un céntimo, se lo lleva el primero.
    - **Importes a mano**: escribe la parte de cada persona. Debajo verás **Suman X de Y**, en rojo hasta que la suma sea exactamente el total.
 4. Pulsa **Guardar reparto**. Verás **Reparto guardado.**
+
+</Steps>
 
 Para que deje de ser compartido, pulsa **No compartir**. Pulsa **Ver saldos** para ir a Compartidos y ver quién debe a quién.
 
@@ -209,7 +229,7 @@ El bloque **Comercio** muestra con quién es el gasto.
   - pulsar **Revisar datos** para comprobarlos antes de darlo de alta;
   - pulsar **Ahora no** para que deje de pedírtelo en este gasto.
 
-### Datos leídos {#datos-leidos}
+### Datos leídos \{#datos-leidos}
 
 Aquí están los datos que Nuvora leyó del documento. Puedes corregir cualquiera. Los campos con un error aparecen marcados.
 
@@ -227,15 +247,19 @@ Aquí están los datos que Nuvora leyó del documento. Puedes corregir cualquier
 
 Para guardar:
 
+<Steps>
+
 1. Cambia lo que necesites.
 2. Pulsa **Guardar cambios**.
 3. Verás **Datos guardados. Todo correcto.** o **Datos guardados, pero aún hay algo que no cuadra.**
+
+</Steps>
 
 Al guardar, Nuvora vuelve a comprobarlo todo, cuenta el gasto como revisado y, si cambiaste el comercio, lo vincula al comercio que corresponda. También recalcula tu [ahorro](/nuvora/ahorrar/tu-ahorro/).
 
 Debajo del formulario verás cuándo se **Subió**, cómo se hizo la **Lectura** (con su **confianza** en porcentaje; por debajo del 80 % la barra sale en otro color) y, si lo revisaste, cuándo. Si pone **Simulada (modo de prueba)**, la app funciona sin un lector real y los datos son de ejemplo.
 
-### Productos {#productos}
+### Productos \{#productos}
 
 Al final de la ficha está la tabla **Productos**, con cada línea del ticket: **Producto**, **Cantidad**, **Precio**, **Importe** y **Ficha**.
 
@@ -243,19 +267,27 @@ Al final de la ficha está la tabla **Productos**, con cada línea del ticket: *
 - **Nuevo** indica que el producto aún no tiene ficha. Pulsa **Dar de alta el producto nuevo** (o **Dar de alta los N productos nuevos**) para crearlas todas de una vez.
 - Abajo, **Suma de los productos** y **Cuadra con el total**, o **Cobrado X** en rojo si no cuadra.
 
-### Cómo cambiar la cuenta de un gasto {#cambiar-cuenta}
+### Cómo cambiar la cuenta de un gasto \{#cambiar-cuenta}
 
 Nuvora asigna una cuenta a cada gasto nuevo según cómo pagaste (ver [Cuentas](/nuvora/dinero/cuentas/#asignacion)). Para cambiarla:
+
+<Steps>
 
 1. En la cabecera de la ficha, abre el desplegable de la cuenta.
 2. Elige otra cuenta o **Sin cuenta**.
 3. Se guarda al momento: verás **Cuenta guardada.**
 
-### Cómo borrar un gasto {#borrar}
+</Steps>
+
+### Cómo borrar un gasto \{#borrar}
+
+<Steps>
 
 1. Al final de **Datos leídos**, pulsa **Borrar gasto**.
 2. Lee el aviso **¿Borrar este gasto y su documento? No se puede deshacer.**
 3. Pulsa **Sí, borrar** (o **Cancelar**).
+
+</Steps>
 
 Vuelves a la lista con el mensaje **Gasto borrado.** Se borran el gasto y su documento; el comercio y las fichas de producto se conservan.
 
@@ -263,7 +295,7 @@ Vuelves a la lista con el mensaje **Gasto borrado.** Se borran el gasto y su doc
 Borrar un gasto elimina también el fichero del ticket o la factura. No se puede deshacer.
 :::
 
-## Si algo no va como esperas {#problemas}
+## Solución de problemas \{#problemas}
 
 ### Si un gasto se queda en Revisar después de corregirlo
 

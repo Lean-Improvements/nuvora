@@ -5,6 +5,10 @@ sidebar:
   order: 2
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 **Renta** junta los gastos de tus tickets que pueden dar derecho a deducción en la declaración de la renta, y resume tus ingresos del año para que compruebes el borrador de Hacienda. Es una ayuda para no olvidarte de nada: Nuvora agrupa los gastos y te dice qué revisar, pero no calcula la deducción. La encuentras en **Papeles › Renta**.
 
 ![Pestaña Renta](../../../assets/img/renta.png)
@@ -85,6 +89,8 @@ Un ejemplo: en 2025 donaste 60 € a una fundación ficticia, pagaste 4 cuotas d
 
 ## Cómo preparar la renta
 
+<Steps>
+
 1. Ve a **Papeles › Renta**.
 2. Elige el año que vas a declarar (normalmente, el anterior al actual).
 3. Revisa cada apartado. Pulsa un justificante para abrir el ticket y comprobar que es correcto.
@@ -92,6 +98,8 @@ Un ejemplo: en 2025 donaste 60 € a una fundación ficticia, pagaste 4 cuotas d
 5. Compara **Tus ingresos** con los datos fiscales de Hacienda.
 6. Pulsa **Descargar CSV** para guardar la lista.
 7. Abre tu borrador de Hacienda y comprueba qué deducciones te corresponden.
+
+</Steps>
 
 ## Cómo descargar la lista
 
@@ -111,7 +119,7 @@ El CSV no incluye el bloque de ingresos.
 
 Verás el mensaje «En (año) no hay donativos, gastos de educación, gimnasio, guardería ni alquiler en tus tickets». Prueba con otro año o sube esos tickets.
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si un gasto que desgrava no aparece
 
