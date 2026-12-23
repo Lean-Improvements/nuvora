@@ -5,6 +5,10 @@ sidebar:
   order: 3
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 La pestaña **Cuentas** reúne tus tarjetas de distintos bancos, la cuenta de los recibos y el efectivo en un solo sitio, y te dice cuánto sale y cuánto entra en cada una. Está en **Dinero › Cuentas**.
 
 ![Pestaña Cuentas](../../../assets/img/cuentas.png)
@@ -41,7 +45,7 @@ Abajo tienes tres botones:
 - **Editar**: despliega el formulario de la cuenta.
 - **Borrar**: borra la cuenta.
 
-## Cómo asigna Nuvora la cuenta de un gasto {#asignacion}
+## Cómo asigna Nuvora la cuenta de un gasto \{#asignacion}
 
 Al subir un ticket, Nuvora le pone una cuenta según cómo pagaste:
 
@@ -61,7 +65,9 @@ La asignación se hace al subir el ticket. Si creas una cuenta nueva, los gastos
 
 Si algún gasto no tiene cuenta, verás el aviso **N gastos no tienen cuenta. Asígnala desde el gasto.** Pulsa **Ver** para abrir la lista de esos gastos y asígnales cuenta uno a uno desde su ficha.
 
-## Cómo añadir una tarjeta, cuenta o efectivo {#nueva-cuenta}
+## Cómo añadir una tarjeta, cuenta o efectivo \{#nueva-cuenta}
+
+<Steps>
 
 1. Ve a **Dinero › Cuentas**.
 2. Baja hasta **Añadir tarjeta, cuenta o efectivo**.
@@ -70,6 +76,8 @@ Si algún gasto no tiene cuenta, verás el aviso **N gastos no tienen cuenta. As
 5. Si quieres, escribe los **Últimos 4** dígitos. Solo se guardan cifras.
 6. Marca **La que más uso** si es tu cuenta principal.
 7. Pulsa **Añadir**. Verás **Cuenta añadida.**
+
+</Steps>
 
 La primera cuenta que añadas pasa a ser la **Principal** aunque no marques la casilla. Solo puede haber una principal: si marcas otra, la anterior deja de serlo.
 
@@ -81,18 +89,26 @@ Añade al menos una **Cuenta bancaria** (para los recibos y la nómina) y tu **E
 
 ## Cómo cambiar una cuenta
 
+<Steps>
+
 1. En la cuenta, pulsa **Editar**.
 2. Cambia el **Nombre**, el **Tipo**, los **Últimos 4** o **La que más uso**.
 3. Pulsa **Guardar**. Verás **Cuenta guardada.**
 
+</Steps>
+
 ## Cómo borrar una cuenta
+
+<Steps>
 
 1. En la cuenta, pulsa **Borrar**.
 2. Confirma en el aviso **¿Borrar «nombre»? Sus gastos se quedan, sin cuenta asignada.**
 
+</Steps>
+
 Los gastos y los ingresos de esa cuenta no se borran: se quedan sin cuenta. Verás **Cuenta borrada. Sus gastos quedan sin cuenta.**
 
-## Si algo no va como esperas {#problemas}
+## Solución de problemas \{#problemas}
 
 ### Si un gasto con tarjeta acaba en la cuenta equivocada
 

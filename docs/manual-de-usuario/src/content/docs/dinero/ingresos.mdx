@@ -5,6 +5,10 @@ sidebar:
   order: 2
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 En la pestaña **Ingresos** apuntas lo que te entra: la nómina, las pagas extra y cualquier otro ingreso. Con eso, Nuvora te dice cuánto te queda hasta la próxima nómina, cuánto puedes gastar al día y qué parte de lo que ganas consigues ahorrar. Está en **Dinero › Ingresos**.
 
 ![Pestaña Ingresos](../../../assets/img/ingresos.png)
@@ -17,7 +21,9 @@ Nuvora no lee nóminas ni se conecta al banco: los ingresos se apuntan a mano. S
 
 Verás el mensaje **Apunta tu primera nómina y Nuvora te dirá cuánto te queda cada mes y cuánto ahorras de lo que ganas.** y, al lado, el formulario **Apuntar ingreso**. En cuanto apuntes el primero, aparece todo lo demás.
 
-## Cómo apuntar un ingreso {#apuntar-ingreso}
+## Cómo apuntar un ingreso \{#apuntar-ingreso}
+
+<Steps>
 
 1. Ve a **Dinero › Ingresos**.
 2. En el bloque **Apuntar ingreso**, elige el **Tipo**:
@@ -36,6 +42,8 @@ Verás el mensaje **Apunta tu primera nómina y Nuvora te dirá cuánto te queda
 8. Deja marcada o desmarca **Se repite cada mes (Nuvora esperará el siguiente)**. Viene marcada para **Nómina** y **Alquiler que cobras**.
 9. Pulsa **Apuntar ingreso**. Verás **Ingreso apuntado.** y el formulario se vacía para el siguiente.
 
+</Steps>
+
 Si falta algo, verás uno de estos mensajes:
 
 | Mensaje | Qué hacer |
@@ -44,7 +52,7 @@ Si falta algo, verás uno de estos mensajes:
 | **Escribe el importe que te ha entrado.** | Escribe un importe mayor que cero. |
 | **El bruto no puede ser menor que lo que te ha entrado.** | Revisa el bruto: siempre es igual o mayor que el neto. |
 
-## Te quedan: lo que te queda hasta la nómina {#te-quedan}
+## Te quedan: lo que te queda hasta la nómina \{#te-quedan}
 
 El primer bloque cuenta de cobro a cobro, que es como se vive el mes:
 
@@ -63,7 +71,7 @@ Ejemplo con cifras inventadas: cobraste 1.800 € hace 10 días y desde entonces
 
 Cuentan todos los ingresos que hayan entrado en ese periodo (también una paga extra o una devolución) y solo tu parte de los gastos compartidos. Los duplicados no cuentan.
 
-## Las cuatro cifras {#cifras}
+## Las cuatro cifras \{#cifras}
 
 | Cifra | Qué significa |
 | --- | --- |
@@ -74,7 +82,7 @@ Cuentan todos los ingresos que hayan entrado en ese periodo (también una paga e
 
 Ejemplo de tasa de ahorro: en tres meses ingresaste 5.400 € y gastaste 4.320 € (tu parte). No gastaste 1.080 €, que es el 20 % de 5.400 €. Tu **Tasa de ahorro** es del 20 % y **Te sobra al mes** 360 €.
 
-## Próximos cobros {#proximos-cobros}
+## Próximos cobros \{#proximos-cobros}
 
 Aparece si tienes ingresos marcados como **Se repite cada mes**. Muestra cada uno con su tipo y de quién es, el importe aproximado (el del último cobro) y cuándo lo esperas:
 
@@ -83,27 +91,35 @@ Aparece si tienes ingresos marcados como **Se repite cada mes**. Muestra cada un
 
 Nuvora agrupa los cobros por tipo y por de quién son: dos nóminas de la misma empresa son el mismo cobro que se repite.
 
-### Cómo marcar un cobro esperado {#marcar-cobro}
+### Cómo marcar un cobro esperado \{#marcar-cobro}
 
 Cuando falta una semana o menos para la fecha prevista (o ya ha pasado), aparece el botón **Ya lo he cobrado**.
+
+<Steps>
 
 1. Pulsa **Ya lo he cobrado**.
 2. Nuvora apunta un ingreso igual que el anterior (mismo importe, bruto, retención y cuenta) con la fecha de hoy.
 3. Verás **Apuntado. Si el importe cambió, edítalo en la lista.**
 
-## Entra y sale, mes a mes {#mes-a-mes}
+</Steps>
+
+## Entra y sale, mes a mes \{#mes-a-mes}
 
 Un gráfico con los últimos 12 meses (el actual incluido). Cada mes tiene dos barras: **Ingresos** y **Gastos (tu parte)**. Encima de cada mes ves lo que **te quedó**, redondeado a euros: en positivo («+320 €») si ahorraste y en negativo si gastaste más de lo que entró. Pasa el ratón por una barra para ver la cifra exacta.
 
-## Tus ingresos {#tus-ingresos}
+## Tus ingresos \{#tus-ingresos}
 
 La lista de todo lo que has apuntado, agrupada por meses (del más reciente al más antiguo) con el total de cada mes. De cada ingreso ves de quién es, el tipo, la fecha, la cuenta, el bruto si lo apuntaste, **cada mes** si se repite y el importe en verde.
 
-### Cómo cambiar o borrar un ingreso {#cambiar-ingreso}
+### Cómo cambiar o borrar un ingreso \{#cambiar-ingreso}
+
+<Steps>
 
 1. En **Tus ingresos**, pulsa el ingreso. Se despliega su formulario.
 2. Cambia lo que quieras y pulsa **Guardar**. Verás **Ingreso guardado.**
 3. Para borrarlo, pulsa **Borrar** y confirma en el aviso **¿Borrar este ingreso?**. Verás **Ingreso borrado.**
+
+</Steps>
 
 ## Relación con otras pestañas
 
@@ -112,7 +128,7 @@ La lista de todo lo que has apuntado, agrupada por meses (del más reciente al m
 - [Metas](/nuvora/planificar/metas/) y [Presupuesto](/nuvora/planificar/presupuesto/) usan tus ingresos para proponerte cifras.
 - [Renta](/nuvora/papeles/renta/) usa el bruto y la retención de tus nóminas.
 
-## Si algo no va como esperas {#problemas}
+## Solución de problemas \{#problemas}
 
 ### Si «Te quedan» cuenta desde el día 1
 

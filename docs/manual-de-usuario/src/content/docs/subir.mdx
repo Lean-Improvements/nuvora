@@ -5,6 +5,10 @@ sidebar:
   order: 4
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 Subir tus tickets es lo único que tienes que hacer: Nuvora los lee, comprueba que no te hayan cobrado de más, busca duplicados y los clasifica en segundos. Sirve para tickets de compra y para facturas de luz, agua o del móvil, en PDF, foto o escaneo. En la pantalla verás el título «Hazle una foto al ticket. Nuvora hace el resto».
 
 ![Pantalla Subir tickets y facturas](../../assets/img/subir.png)
@@ -18,12 +22,16 @@ Subir tus tickets es lo único que tienes que hacer: Nuvora los lee, comprueba q
 
 ## Cómo subir un ticket o una factura
 
+<Steps>
+
 1. Abre **Subir**.
 2. Arrastra tus ficheros al recuadro **Arrastra aquí tus tickets y facturas**. Cuando el ratón está encima, el recuadro dice **Suelta para leerlos**.
 3. O bien pulsa el recuadro o el botón **Elegir ficheros** y elígelos en tu equipo. Puedes elegir varios a la vez.
 4. Mientras Nuvora los lee, el recuadro dice **Leyendo…**.
 5. Cada fichero aparece en **Recién subidos** con el comercio, el nombre del fichero, el total y su estado.
 6. Pulsa **Ver** en cualquiera para abrir su ficha y comprobar lo que ha leído.
+
+</Steps>
 
 Lo más reciente aparece arriba. La lista **Recién subidos** se vacía al salir de la pantalla, pero los gastos quedan guardados en [Gastos](/nuvora/dinero/gastos/).
 
@@ -98,7 +106,9 @@ Nuvora distingue entre **errores**, que hay que corregir, y **avisos**, que bast
 
 Las diferencias de hasta 2 céntimos no se tienen en cuenta: suelen ser redondeos.
 
-## Cómo revisar un gasto {#revisar-gasto}
+## Cómo revisar un gasto \{#revisar-gasto}
+
+<Steps>
 
 1. Abre el gasto: desde **Ver** en **Recién subidos**, desde [Dinero › Gastos](/nuvora/dinero/gastos/) o desde la tarea **N tickets por revisar** de **Qué hacer ahora**, en [Inicio](/nuvora/inicio/).
 2. Mira el apartado **Comprobaciones**: te dice qué no cuadra.
@@ -110,11 +120,13 @@ Las diferencias de hasta 2 céntimos no se tienen en cuenta: suelen ser redondeo
 4. Si solo hay avisos y los datos están bien, pulsa **Está bien así**. El gasto pasa a **Correcto**.
 5. Si el comercio se equivocó al cobrarte, no cambies el total: pulsa **Reclamar el cobro de más** y Nuvora prepara la reclamación (ver [Reclamaciones](/nuvora/ahorrar/reclamaciones/)).
 
+</Steps>
+
 :::note[Nota]
 **Está bien así** solo da por buenos los avisos. Si hay un error (por ejemplo, un cobro de más), el gasto sigue en **Revisar** hasta que corrijas los datos. Así no se te olvida reclamarlo.
 :::
 
-## Qué hacer con un duplicado {#duplicados}
+## Qué hacer con un duplicado \{#duplicados}
 
 Nuvora marca un gasto como **Duplicado** en tres casos, de más a menos seguro:
 
@@ -126,9 +138,13 @@ Nuvora marca un gasto como **Duplicado** en tres casos, de más a menos seguro:
 
 En la ficha del gasto verás **Lo tenías ya: posible duplicado**, con los dos gastos uno al lado del otro.
 
+<Steps>
+
 1. Compara los dos.
 2. Si de verdad es el mismo, pulsa **Borrar el duplicado**. Nuvora te pregunta «¿Borrar este gasto y su documento? No se puede deshacer.»: pulsa **Sí, borrar**.
 3. Si son dos compras distintas, pulsa **No es un duplicado**. El gasto vuelve a contar.
+
+</Steps>
 
 Los duplicados no cuentan en tus gastos, ni en el presupuesto, ni en la renta, ni crean garantías. Los cargos repetidos que detectas suman a tu [ahorro conseguido](/nuvora/ahorrar/tu-ahorro/).
 
@@ -143,7 +159,7 @@ Si prefieres que lo haga solo, activa el interruptor **Dar de alta automáticame
 
 Más sobre esto en [Comercios](/nuvora/dinero/comercios/) y [Productos](/nuvora/ahorrar/productos/).
 
-## Modo de prueba {#modo-de-prueba}
+## Modo de prueba \{#modo-de-prueba}
 
 :::caution[Importante]
 En esta versión la lectura de tickets está **simulada**: Nuvora no lee de verdad la foto o el PDF. Devuelve datos de ejemplo y no envía nada fuera de tu equipo.
@@ -152,7 +168,7 @@ En esta versión la lectura de tickets está **simulada**: Nuvora no lee de verd
 Cómo funciona:
 
 - Nuvora reconoce los ficheros de ejemplo por una palabra de su nombre, por ejemplo `compra-semanal`, `aspiradora`, `asador` o `caso-cobro-de-mas`. En el recuadro **Modo de prueba** de la pantalla tienes la lista completa de palabras.
-- Usa los ficheros de las carpetas `demo-facturas`, `samples` o `pruebas-manuales` que vienen con Nuvora (ver [Primeros pasos](/nuvora/primeros-pasos/)).
+- Usa los ficheros de las carpetas `demo-facturas`, `samples` o `pruebas-manuales` que vienen con Nuvora (ver [Primeros pasos](/nuvora/)).
 - Cualquier otro fichero se lee como un ticket de ejemplo elegido según su contenido, con otra fecha, otro número y otros importes.
 - Subir dos veces el mismo fichero da un **Duplicado**.
 
@@ -169,7 +185,7 @@ Algunos ficheros de `pruebas-manuales` sirven para ver cada comprobación:
 | `caso-borroso.tiff` | **Revisar** (aviso): lectura de baja confianza. |
 | `ticket-falso.pdf` | Rechazado: no es un PDF aunque lo diga la extensión. |
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si no puedes arrastrar los ficheros
 

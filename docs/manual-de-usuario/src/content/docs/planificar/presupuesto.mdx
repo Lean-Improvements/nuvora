@@ -5,6 +5,10 @@ sidebar:
   order: 1
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 En **Presupuesto** decides cuánto quieres gastar al mes en cada categoría (supermercado, restaurantes, ocio…) y ves, día a día, si vas bien o te estás pasando. Está en **Planificar › Presupuesto**. También llegas desde el bloque de presupuesto de [Inicio](/nuvora/inicio/).
 
 ![Pestaña Presupuesto](../../../assets/img/presupuesto.png)
@@ -69,10 +73,14 @@ En cada fila ves:
 
 ## Cómo poner un límite
 
+<Steps>
+
 1. Ve a **Planificar › Presupuesto**.
 2. Busca la categoría en **Por categoría**.
 3. Escribe el importe en la casilla de la derecha (donde pone **Sin límite**). Puedes usar coma para los céntimos: `250` o `249,90`.
 4. Pulsa el botón de guardar (la marca de verificación) que hay al lado, o pulsa Intro.
+
+</Steps>
 
 Verás el cambio al momento en la barra y en las cifras de arriba.
 
@@ -85,7 +93,7 @@ Verás el cambio al momento en la barra y en las cifras de arriba.
 Si es tu primer presupuesto, empieza por las categorías en las que más gastas y pon un límite parecido a tu media de los últimos meses. Luego ve bajándolo poco a poco.
 :::
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si un gasto no aparece en el presupuesto
 

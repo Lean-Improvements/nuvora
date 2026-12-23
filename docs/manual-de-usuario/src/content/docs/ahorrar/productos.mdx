@@ -5,11 +5,15 @@ sidebar:
   order: 5
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 **Productos** es la lista de lo que compras y lo que te cuesta. Cada ticket guarda el precio de cada producto; aquí lo ves ordenado, con su ficha y su historial de precios. La encuentras en **Ahorrar › Productos**.
 
 ![Pestaña Productos](../../../assets/img/productos.png)
 
-## De dónde salen los productos {#de-donde-salen}
+## De dónde salen los productos \{#de-donde-salen}
 
 Lo normal es que se creen solos desde tus tickets. Hay tres formas:
 
@@ -21,7 +25,7 @@ Un producto es el mismo si es del mismo comercio y tiene la misma referencia del
 
 Cada vez que subes un ticket con un producto que ya existe, Nuvora lo vincula y, si la compra es la más reciente, actualiza su **Último precio** y su **Última compra**.
 
-## Nuevos en tus tickets {#nuevos}
+## Nuevos en tus tickets \{#nuevos}
 
 Si hay productos en tus tickets que aún no tienen ficha, arriba sale el bloque **Nuevos en tus tickets**. El precio y el comercio ya están leídos.
 
@@ -30,13 +34,17 @@ Si hay productos en tus tickets que aún no tienen ficha, arriba sale el bloque 
 
 ### Cómo dar de alta todos los nuevos de una vez
 
+<Steps>
+
 1. En **Nuevos en tus tickets**, pulsa **Dar de alta los …** (por ejemplo, **Dar de alta los 14**).
 2. Mientras trabaja pone **Dando de alta…**. Al acabar verás, por ejemplo, **14 productos dados de alta.**
 3. El bloque desaparece y los productos pasan a la lista.
 
+</Steps>
+
 Si prefieres revisarlos uno a uno, pulsa **Ver ticket** y da de alta los productos desde el detalle del gasto.
 
-## La lista {#lista}
+## La lista \{#lista}
 
 El título dice cuántos productos ves (**25 productos**). La tabla tiene estas columnas:
 
@@ -57,12 +65,16 @@ Si tienes productos de más de un comercio, encima de la tabla hay pestañas: **
 
 ### Cómo buscar un producto
 
+<Steps>
+
 1. Escribe en **Buscar producto…**. Busca en el nombre, la referencia y el comercio.
 2. Pulsa Intro.
 
+</Steps>
+
 Si filtras por comercio y luego buscas, la búsqueda se hace dentro de ese comercio. Si no hay resultados, verás **Nada coincide con «…»**. Si aún no tienes productos, verás **Todavía no hay productos. Se crean desde los tickets.**
 
-## La ficha de un producto {#ficha}
+## La ficha de un producto \{#ficha}
 
 Pulsa el nombre de un producto para abrir su ficha. Arriba ves el nombre, la referencia (o **Sin referencia**), el comercio (con enlace a su ficha en [Comercios](/nuvora/dinero/comercios/)), la categoría y el último precio **por** unidad.
 
@@ -83,9 +95,13 @@ El bloque **Historial de precios** lista cada compra, de la más reciente a la m
 
 ### Cómo cambiar los datos de un producto
 
+<Steps>
+
 1. Abre la ficha del producto.
 2. En **Datos**, cambia lo que necesites (ver [los campos](#campos)).
 3. Pulsa **Guardar cambios**. Verás **Datos guardados.**
+
+</Steps>
 
 :::tip[Consejo]
 Si el mismo producto se llama distinto en dos tiendas, ponle el mismo nombre y la misma unidad en las dos fichas. Así [Precios](/nuvora/ahorrar/precios/), [Tu ahorro](/nuvora/ahorrar/tu-ahorro/) y [Amigos](/nuvora/ahorrar/amigos/) podrán compararlo.
@@ -97,20 +113,28 @@ Nuvora reconoce un producto en los tickets nuevos por su referencia o, si no la 
 
 ### Cómo eliminar un producto
 
+<Steps>
+
 1. Abre la ficha del producto.
 2. Pulsa **Eliminar**.
 3. Aparece **¿Eliminar …? Sus facturas se conservan.** Pulsa **Sí, eliminar** (o **Cancelar**).
 
+</Steps>
+
 Se borra la ficha, pero tus tickets no cambian: sus líneas siguen ahí, solo que sin ficha. Por eso el producto volverá a salir en **Nuevos en tus tickets**.
 
-## Cómo añadir un producto a mano {#nuevo}
+## Cómo añadir un producto a mano \{#nuevo}
+
+<Steps>
 
 1. En **Ahorrar › Productos**, pulsa **Nuevo producto** (arriba a la derecha).
 2. Rellena los campos (ver la tabla siguiente). Solo el nombre es obligatorio.
 3. Pulsa **Dar de alta**.
 4. Se abre su ficha con el aviso **Producto dado de alta.**
 
-### Los campos {#campos}
+</Steps>
+
+### Los campos \{#campos}
 
 | Campo | Qué poner |
 | --- | --- |
@@ -136,7 +160,7 @@ Si hay un error, los campos con problemas se marcan y verás **Revisa los campos
 - [Tu ahorro](/nuvora/ahorrar/tu-ahorro/) usa sus precios para detectar subidas y tiendas más baratas. Sus consejos traen el botón **Ver producto**.
 - Al crear, cambiar o borrar un producto, el asesor de ahorro se recalcula solo.
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si un producto sale repetido
 

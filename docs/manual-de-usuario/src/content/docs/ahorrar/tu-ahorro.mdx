@@ -5,11 +5,15 @@ sidebar:
   order: 1
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 **Tu ahorro** es el asesor de ahorro de Nuvora. Te dice cuánto dinero te ha ahorrado ya la app, de verdad, y dónde puedes ahorrar más a partir de tus tickets y recibos. La encuentras en **Ahorrar › Tu ahorro**.
 
 ![Pestaña Tu ahorro](../../../assets/img/ahorro.png)
 
-## Qué ves arriba {#resumen}
+## Qué ves arriba \{#resumen}
 
 La cabecera, con el rótulo **Asesor de ahorro**, resume el último cálculo:
 
@@ -20,7 +24,7 @@ La cabecera, con el rótulo **Asesor de ahorro**, resume el último cálculo:
   - **ya ahorrados con Nuvora →**: el total de [lo que ya has ahorrado](#ya-ahorrado). Al pulsarlo bajas a ese bloque.
   - **gastos analizados**: cuántos gastos ha revisado el asesor (no cuenta los duplicados).
 
-## Lo que ya has ahorrado {#ya-ahorrado}
+## Lo que ya has ahorrado \{#ya-ahorrado}
 
 Es dinero ahorrado de verdad, no una previsión. El bloque se titula **Lo que ya has ahorrado: …** y lo reparte en cuatro partidas. Las que tienen dinero se ven resaltadas.
 
@@ -40,14 +44,18 @@ Debajo, **De dónde sale (…)** se despliega y enseña cada ahorro uno a uno: q
 
 ### Cómo apartar lo ahorrado en una meta
 
+<Steps>
+
 1. En el bloque **Lo que ya has ahorrado**, pulsa **Apártalo en una meta →**.
 2. Se abre [Metas](/nuvora/planificar/metas/). Allí eliges a qué meta llevar ese dinero.
 
-## Dónde puedes ahorrar más {#consejos}
+</Steps>
+
+## Dónde puedes ahorrar más \{#consejos}
 
 Es la lista de oportunidades que encuentra el asesor. Nuvora compara tus tickets y recibos entre sí: no usa precios de internet ni de otros usuarios.
 
-### La barra del último cálculo {#ultimo-calculo}
+### La barra del último cálculo \{#ultimo-calculo}
 
 Encima de la lista ves:
 
@@ -60,10 +68,14 @@ El cálculo se rehace solo cada vez que subes, corriges o borras un gasto, o toc
 
 ### Cómo recalcular a mano
 
+<Steps>
+
 1. Pulsa **Recalcular**. Mientras trabaja pone **Recalculando…**.
 2. Verás **Recalculado: hay cambios.** o **Recalculado: sin cambios desde el cálculo anterior.**
 
-### Cómo filtrar por tipo {#filtrar}
+</Steps>
+
+### Cómo filtrar por tipo \{#filtrar}
 
 Encima de la lista hay pestañas: **Todas** y una por cada tipo que tenga al menos un consejo, con el número de consejos al lado. Pulsa una para ver solo ese tipo.
 
@@ -77,7 +89,7 @@ Cada tarjeta trae:
 - El importe a la derecha: **al año** (si se repite) o **a reclamar** (si es de una vez).
 - Botones para ir al origen: **Ver gasto**, **Ver producto**, **Último gasto**, **Comparar precios**, **Ticket más barato**, **Ver suscripciones** o **Ver comercio**, según el tipo.
 
-## Cómo se calcula cada tipo {#como-se-calcula}
+## Cómo se calcula cada tipo \{#como-se-calcula}
 
 La misma explicación la tienes en la app, al final de la página, en **Cómo se calcula**.
 
@@ -102,18 +114,22 @@ Reglas que se aplican siempre:
 - Si dos consejos hablan del mismo producto (por ejemplo, ha subido y además es más barato en otra tienda), el total al año solo suma el mayor de los dos.
 - En **Comparar tarifa** no cuentan el alquiler, la hipoteca ni la comunidad de propietarios, aunque sean gastos de hogar.
 
-## Cómo reclamar un cobro de más desde aquí {#reclamar}
+## Cómo reclamar un cobro de más desde aquí \{#reclamar}
+
+<Steps>
 
 1. Pulsa la pestaña **Cobro de más** para ver solo esos consejos.
 2. Comprueba las pruebas: **Fecha**, **Cobrado** y **Correcto**. Si quieres, pulsa **Ver gasto** para ver el ticket.
 3. Pulsa **Reclamar**. Nuvora prepara el escrito y te lleva a la reclamación. Sigue en [Reclamaciones](/nuvora/ahorrar/reclamaciones/).
 4. Si ya la habías preparado, en lugar de **Reclamar** verás **Ver reclamación**.
 
+</Steps>
+
 ## Si aún no tienes consejos
 
 Verás **De momento no vemos dónde recortar** y el mensaje de que no hay subidas, cobros de más ni suscripciones repetidas a la vista. Pulsa **Subir tickets** para añadir más: el asesor necesita varios tickets del mismo comercio, y con productos, para comparar precios.
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si un consejo de «Más barato en otra tienda» no es el mismo producto
 

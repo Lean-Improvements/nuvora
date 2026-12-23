@@ -5,6 +5,10 @@ sidebar:
   order: 4
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 **Precios** te ayuda a pagar menos por lo mismo, con los precios de tus propios tickets: en qué tienda te sale más barata cada cosa, cuánto te han subido a ti los precios y dónde hacer la compra de la semana. La encuentras en **Ahorrar › Precios**.
 
 ![Pestaña Precios](../../../assets/img/precios.png)
@@ -19,7 +23,7 @@ Tiene tres vistas, que eliges con los botones de arriba:
 Todo sale de tus tickets: Nuvora no consulta precios de internet. Solo puede comparar tiendas en las que hayas comprado. Para ver también lo que han visto tus amigos, usa [Amigos](/nuvora/ahorrar/amigos/).
 :::
 
-## Dónde es más barato {#mas-barato}
+## Dónde es más barato \{#mas-barato}
 
 Es la vista que se abre por defecto. Enseña los productos que has comprado en al menos dos tiendas distintas.
 
@@ -49,13 +53,17 @@ Se compara el último precio de cada tienda, aunque sea antiguo: mira la fecha a
 
 ### Cómo buscar un producto o una tienda
 
+<Steps>
+
 1. Escribe en **Buscar producto o tienda…** (por ejemplo, «leche» o el nombre de un súper).
 2. Pulsa Intro. La lista y el aviso de ahorro se quedan solo con lo que coincide.
 3. Para ver todo otra vez, borra el texto y pulsa Intro.
 
+</Steps>
+
 Si no aparece nada, verás **Nada coincide con «…»**. Si aún no has comprado nada en dos tiendas, verás **Aún no hay productos comprados en más de una tienda. Sube tickets de distintos súper para comparar.**
 
-## Tu inflación {#inflacion}
+## Tu inflación \{#inflacion}
 
 Cuánto ha subido en el último año lo que **tú** compras, no la media del país.
 
@@ -82,7 +90,7 @@ Y dos bloques:
 
 Ejemplo con cifras inventadas: el aceite ha subido un 20 % y este año te has gastado 100 € en él; el pan ha subido un 5 % y te has gastado 50 €; el arroz ha bajado un 2 % y te has gastado 50 €. Tu inflación: (20 % × 100 + 5 % × 50 − 2 % × 50) / 200 = **10,8 %**.
 
-### Reduflación {#reduflacion}
+### Reduflación \{#reduflacion}
 
 Es cuando te dan menos producto por el mismo precio (o casi): el paquete de 500 g pasa a 450 g y cuesta lo mismo. Como el nombre del producto cambia, no se ve en la comparación normal.
 
@@ -98,7 +106,7 @@ Ejemplo con cifras inventadas: el café molido pasa de 250 g a 220 g y sigue cos
 
 Los casos de los últimos 6 meses también salen en [Inicio](/nuvora/inicio/), en «Qué hacer ahora».
 
-## Lista de la compra {#lista}
+## Lista de la compra \{#lista}
 
 Te dice en qué tienda te sale más barata tu compra habitual, entera o repartida.
 
@@ -115,6 +123,8 @@ Si aún no hay productos así, verás **Cuando tengas unos meses de tickets del 
 
 ### Cómo planificar la compra
 
+<Steps>
+
 1. Ve a **Ahorrar › Precios** y pulsa **Lista de la compra**.
 2. En **Tu cesta habitual**, ajusta la cantidad de cada producto con **−** y **+** (de 0 a 99). Pon 0 en lo que no vas a comprar: se verá en gris.
 3. Mira el bloque **Dónde comprarla**. Se actualiza al momento:
@@ -123,11 +133,13 @@ Si aún no hay productos así, verás **Cuando tengas unos meses de tickets del 
    - **Repartiendo la compra · …**: el total si compras cada producto en su tienda más barata, y qué comprar en cada una. Solo sale si conviene ir a más de una tienda.
    - **Te ahorras hasta … en cada compra frente a la tienda más cara.**: la diferencia entre la tienda más cara que lo tiene todo y repartir la compra.
 
+</Steps>
+
 Los precios son el último que pagaste en cada tienda en los últimos 6 meses. Las cantidades que cambies no se guardan: al volver a entrar, salen las de partida.
 
 Ejemplo con cifras inventadas: tu lista lleva 8 L de leche, 2 kg de manzanas y 4 yogures. Todo en Supermercado Sol: 18,40 €. Todo en Mercado Brisa: 19,10 €. Repartiendo (leche y yogures en Supermercado Sol, manzanas en Mercado Brisa): 17,60 €. Te ahorras hasta 1,50 € frente a la tienda más cara.
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si un producto no aparece en «Dónde es más barato»
 

@@ -5,6 +5,10 @@ sidebar:
   order: 3
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 **Amigos** te dice lo que tus amigos pagan menos. Nuvora cruza vuestros precios (producto, tienda y fecha) y te avisa cuando alguno ha visto más barato algo que tú compras. Tus amigos no ven tus tickets, ni tú los suyos. La encuentras en **Ahorrar › Amigos**.
 
 ![Pestaña Amigos](../../../assets/img/amigos.png)
@@ -13,7 +17,7 @@ sidebar:
 Hoy Nuvora todavía no conecta a unos usuarios con otros. Puedes añadir amigos con su código, pero la invitación se queda en **Invitación enviada: falta que acepte**. Para ver cómo funciona, la app trae el botón **Simular que acepta (demo)**, que carga precios de ejemplo. Lo explicamos en [La simulación de demo](#demo).
 :::
 
-## Cómo funciona, en pocas palabras {#en-pocas-palabras}
+## Cómo funciona, en pocas palabras \{#en-pocas-palabras}
 
 1. Cada usuario tiene un **código de amigo**, del tipo `NUV-XXXX-XXXX`.
 2. Añades a un amigo con su código. Cuando acepta, sois amigos.
@@ -21,7 +25,7 @@ Hoy Nuvora todavía no conecta a unos usuarios con otros. Puedes añadir amigos 
 4. Nuvora compara lo que tú compras con lo que han visto tus amigos en los últimos 60 días.
 5. Si alguno lo ha visto al menos un 5 % más barato, te lo enseña en **Más barato, según tus amigos**, con lo que ahorrarías al año.
 
-## Qué ves arriba {#resumen}
+## Qué ves arriba \{#resumen}
 
 Tres cifras:
 
@@ -31,7 +35,7 @@ Tres cifras:
 | **Amigos en Nuvora** | Cuántos amigos han aceptado. Debajo, cuántas invitaciones siguen pendientes (o **cruzando precios contigo** si no hay ninguna). |
 | **Precios que compartes** | Cuántos precios salen de tu Nuvora. Debajo, de cuántas tiendas y con cuántos amigos los compartes (los que no tienes en pausa). |
 
-## Tu código de amigo {#codigo}
+## Tu código de amigo \{#codigo}
 
 En el bloque **Tu código de amigo** ves tu código, por ejemplo `NUV-7KQM-R4TD` (inventado). Es tuyo y no cambia.
 
@@ -40,11 +44,17 @@ En el bloque **Tu código de amigo** ves tu código, por ejemplo `NUV-7KQM-R4TD`
 
 ### Cómo compartir tu código
 
+<Steps>
+
 1. Ve a **Ahorrar › Amigos**.
 2. En **Tu código de amigo**, pulsa **Copiar**. El botón cambia a **Copiado** un par de segundos.
 3. Pégalo en un mensaje a tu amigo.
 
-## Cómo añadir a un amigo {#invitar}
+</Steps>
+
+## Cómo añadir a un amigo \{#invitar}
+
+<Steps>
 
 1. Pídele su código de amigo. Lo ve en su Nuvora, en **Amigos**.
 2. Ve a **Ahorrar › Amigos**.
@@ -53,6 +63,8 @@ En el bloque **Tu código de amigo** ves tu código, por ejemplo `NUV-7KQM-R4TD`
    - **Su código de amigo**: el código, por ejemplo `NUV-7KQM-R4TD`.
 4. Pulsa **Invitar**. Verás **Invitación enviada. Cuando acepte, Nuvora cruzará vuestros precios.**
 5. Aparece en **Tus amigos** con el texto **Invitación enviada: falta que acepte**.
+
+</Steps>
 
 Al escribir el código no te preocupes por las mayúsculas, los guiones ni los espacios: `nuv 7kqm r4td`, `7KQMR4TD` y `NUV-7KQM-R4TD` valen igual. Lo que importa son las 8 letras y números que van detrás de «NUV».
 
@@ -69,7 +81,7 @@ Los dos campos son obligatorios. Estos son los mensajes de error:
 Para repartir gastos con alguien (el piso, una cena) no uses Amigos: usa [Compartidos](/nuvora/planificar/compartidos/). Son cosas distintas. Amigos solo cruza precios; no reparte dinero.
 :::
 
-## Los estados de una amistad {#estados}
+## Los estados de una amistad \{#estados}
 
 | Estado | Qué ves en **Tus amigos** | Qué pasa |
 | --- | --- | --- |
@@ -79,7 +91,7 @@ Para repartir gastos con alguien (el piso, una cena) no uses Amigos: usa [Compar
 
 **… precios cruzados** es el número de precios suyos que tienes guardados. Cada amigo lleva un círculo de color con su inicial, para reconocerlo de un vistazo. En la lista salen primero los pendientes y luego los amigos, por orden de alta.
 
-## Qué se comparte y qué no, nunca {#privacidad}
+## Qué se comparte y qué no, nunca \{#privacidad}
 
 De cada compra solo se comparten cinco datos:
 
@@ -106,9 +118,13 @@ En concreto, solo salen precios de gastos de estas categorías: **Supermercado**
 
 ### Cómo ver exactamente lo que ven tus amigos de ti
 
+<Steps>
+
 1. Ve a **Ahorrar › Amigos**.
 2. Despliega **Lo que ven tus amigos de ti**. Al lado ves cuántos precios son.
 3. La tabla enseña todos los precios que salen de tu Nuvora, uno a uno: **Producto**, **Tienda**, **Mes** y **Precio**.
+
+</Steps>
 
 Si algo de la tabla no quieres compartirlo, puedes pausar el compartir con un amigo (ver [Pausar, volver a compartir o quitar](#gestionar)) o cambiar la categoría del gasto en [Gastos](/nuvora/dinero/gastos/) a una que no se comparte.
 
@@ -116,7 +132,7 @@ Si algo de la tabla no quieres compartirlo, puedes pausar el compartir con un am
 Mientras Nuvora no conecte a unos usuarios con otros, tus precios en realidad no salen de tu dispositivo. La tabla te enseña lo que se compartiría.
 :::
 
-## Más barato, según tus amigos {#ofertas}
+## Más barato, según tus amigos \{#ofertas}
 
 Es la lista principal. Cada línea es un producto que tú compras y que algún amigo ha visto más barato en los últimos 60 días (lo pone al lado del título: **Precios de los últimos 60 días**).
 
@@ -133,7 +149,7 @@ Cada línea tiene tres partes:
 
 La lista está ordenada de mayor a menor ahorro al año.
 
-### Cómo se calcula {#como-se-calcula}
+### Cómo se calcula \{#como-se-calcula}
 
 Para cada producto que has comprado en el último año:
 
@@ -167,39 +183,55 @@ El ahorro al año es una previsión: supone que el año que viene comprarás lo 
 - **Cuando tengas amigos en Nuvora, aquí verás lo que ellos encuentran más barato.**: aún no tienes ningún amigo que haya aceptado.
 - **Ahora mismo pagas lo mismo o menos que tus amigos en todo lo que compras. ¡Bien!**: tienes amigos, pero ninguno ha visto nada al menos un 5 % más barato en los últimos 60 días.
 
-## Pausar, volver a compartir o quitar {#gestionar}
+## Pausar, volver a compartir o quitar \{#gestionar}
 
 Todo se hace en el bloque **Tus amigos**, con los botones de cada amigo.
 
 ### Cómo pausar el compartir con un amigo
 
+<Steps>
+
 1. En **Tus amigos**, pulsa **Pausar compartir** junto a su nombre.
 2. Verás **Has pausado compartir tus precios con esta persona.** Debajo de su nombre pondrá **no le compartes los tuyos**.
+
+</Steps>
 
 Sigue siendo tu amigo: no se borra nada y sus precios siguen contando en tus ofertas. Solo deja de recibir los tuyos.
 
 ### Cómo volver a compartir
 
+<Steps>
+
 1. Pulsa **Volver a compartir** junto a su nombre.
 2. Verás **Vuelves a compartir tus precios.**
 
+</Steps>
+
 ### Cómo quitar a un amigo
+
+<Steps>
 
 1. Pulsa **Quitar** junto a su nombre.
 2. Confirma el aviso: **¿Dejar de ser amigos de …? Se borrarán sus precios y dejará de recibir los tuyos.**
 3. Verás **Ya no sois amigos en Nuvora. Sus precios se han borrado.**
 
+</Steps>
+
 Al quitarlo, sus precios desaparecen de tus ofertas. No se puede deshacer: si quieres volver a añadirlo, tendrás que invitarlo otra vez con su código. También puedes quitar una invitación pendiente de la misma forma.
 
-## La simulación de demo {#demo}
+## La simulación de demo \{#demo}
 
 Como aún no hay conexión entre usuarios, la app te deja simular que un amigo acepta para ver cómo funciona.
 
 ### Cómo simular que un amigo acepta
 
+<Steps>
+
 1. Añade un amigo con cualquier código válido (por ejemplo, `NUV-AB12-CD34`, inventado).
 2. En **Tus amigos**, pulsa **Simular que acepta (demo)**. Mientras trabaja pone **Aceptando…**.
 3. Verás **Ha aceptado (demo). Ya se cruzan vuestros precios.**
+
+</Steps>
 
 Qué hace la simulación:
 
@@ -210,13 +242,13 @@ Qué hace la simulación:
 
 Por eso, en la demo verás ofertas en **tienda nueva** y otras **En tu misma tienda**. Los precios simulados son de ejemplo: no los uses para decidir dónde comprar.
 
-## Dónde más aparece {#otros-sitios}
+## Dónde más aparece \{#otros-sitios}
 
 - En [Inicio](/nuvora/inicio/), en «Qué hacer ahora», sale **Tus amigos pagan menos por: …** cuando la mejor oferta te ahorraría al menos 5 € al año. Pulsa **Ver** para venir aquí.
 - En [Buscar y preguntar](/nuvora/buscar-y-preguntar/), si preguntas dónde es más barato un producto, la respuesta incluye el precio de tus amigos si es mejor que los tuyos, sin decir quién lo vio.
 - Al exportar tus datos se incluyen tus amigos y sus precios. Al borrar todos tus datos, también se borran. Ver [Privacidad](/nuvora/papeles/privacidad/).
 
-## Preguntas frecuentes {#preguntas}
+## Preguntas frecuentes \{#preguntas}
 
 ### ¿Mis amigos ven lo que gasto?
 

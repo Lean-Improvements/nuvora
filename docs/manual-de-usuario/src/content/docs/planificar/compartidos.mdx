@@ -5,6 +5,10 @@ sidebar:
   order: 4
 ---
 
+import { Steps } from '@astrojs/starlight/components';
+
+## Qué hace
+
 En **Compartidos** llevas las cuentas con la gente con la que compartes gastos: tu pareja, tu piso, un viaje con amigos. Apuntas quién pagó cada gasto y entre quiénes se reparte, y Nuvora calcula quién debe a quién con el menor número de transferencias. Está en **Planificar › Compartidos**. También llegas desde el bloque de compartidos de [Inicio](/nuvora/inicio/) y desde el enlace **Ver saldos** de cada gasto.
 
 ![Pestaña Compartidos](../../../assets/img/compartidos.png)
@@ -15,9 +19,13 @@ Las personas de **Compartidos** son solo nombres que apuntas tú: no tienen cuen
 
 ## Cómo funciona, en tres pasos
 
+<Steps>
+
 1. **Añade a las personas** con las que compartes gastos, en esta pestaña.
 2. **Reparte cada gasto** desde su ficha en [Gastos](/nuvora/dinero/gastos/), en el apartado **Compartir gasto**.
 3. **Mira los saldos** aquí y haz las transferencias que te indica **Para quedar en paz**.
+
+</Steps>
 
 ## Personas
 
@@ -25,9 +33,13 @@ En el bloque **Personas** ves a todas las personas con las que compartes gastos,
 
 ### Cómo añadir a una persona
 
+<Steps>
+
 1. Ve a **Planificar › Compartidos**.
 2. En **Personas**, escribe el nombre en la casilla **Nombre (p. ej. Ana)**.
 3. Pulsa **Añadir**.
+
+</Steps>
 
 Verás el mensaje «Ana añadido.». No puedes añadir dos personas con el mismo nombre (da igual mayúsculas o minúsculas): Nuvora te avisa con «Ya tienes a …». Si la casilla está vacía, te pide «Escribe un nombre.».
 
@@ -41,6 +53,8 @@ Solo puedes quitar a alguien que no aparezca en ningún gasto compartido, ni com
 
 Antes necesitas tener al menos a otra persona en **Personas**. Si no, la ficha del gasto te lo recuerda con un enlace a **Compartidos**.
 
+<Steps>
+
 1. Ve a [Gastos](/nuvora/dinero/gastos/) y abre el gasto.
 2. Busca el apartado **Compartir gasto**.
 3. En **Pagó**, elige quién lo pagó. Por defecto, tú.
@@ -49,6 +63,8 @@ Antes necesitas tener al menos a otra persona en **Personas**. Si no, la ficha d
    - **A partes iguales**: Nuvora divide el total entre las personas marcadas y te enseña la parte de cada una. Si la división no es exacta, los céntimos que sobran se reparten de uno en uno entre las primeras personas.
    - **Importes a mano**: escribe la parte de cada persona. Debajo ves «Suman … de …», que se marca como correcto cuando cuadra con el total del gasto y como error cuando no.
 6. Pulsa **Guardar reparto**.
+
+</Steps>
 
 Verás «Reparto guardado.». Si los importes a mano no cuadran, Nuvora no guarda y te dice cuánto suman y cuánto es el gasto: «Las partes suman 40,00 € y el gasto es de 45,00 €». Las partes no pueden ser negativas.
 
@@ -124,7 +140,7 @@ Si aún no has compartido ninguno, verás «Todavía no has compartido ningún g
 
 Los tickets marcados como duplicados no cuentan en los saldos.
 
-## Problemas frecuentes
+## Solución de problemas
 
 ### Si no ves el apartado para repartir en la ficha del gasto
 
